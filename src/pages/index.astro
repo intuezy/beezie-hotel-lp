@@ -23,16 +23,17 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/images/beezie-mark.png" />
+    <link rel="preload" as="image" href="/images/03-family-loft-slide.webp" fetchpriority="high" />
     <title>BeeZie Hotel Palembang | Staycation Keluarga &amp; Kamar Perosotan Anak</title>
     <meta
       name="description"
-      content="Micro boutique hotel ramah keluarga di pusat Kota Palembang (5 menit dari PIM). Ada kamar Family dengan bunk bed &amp; perosotan kayu serta Loft 35 m². Tanya jadwal via WA."
+      content="Hotel keluarga di pusat Kota Palembang (5 menit dari PIM). Ada kamar Family dengan perosotan kayu serta Loft dua lantai. Tanya tanggal &amp; tarif langsung via WA."
     />
     <meta property="og:url" content={siteUrl} />
     <meta property="og:title" content="BeeZie Hotel Palembang | Staycation Keluarga &amp; Kamar Perosotan Anak" />
     <meta
       property="og:description"
-      content="Anak betah main di kamar perosotan kayu, orang tua santai di kafe pusat kota Palembang. Pesan langsung via WA lebih ramah dari aplikasi."
+      content="Satu kamar untuk orang tua dan anak di pusat Palembang—pesan langsung ke resepsionis tanpa potongan aplikasi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
@@ -44,41 +45,39 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
   <body class="min-h-full flex flex-col bg-[#fffbf2] text-[#543b28]">
     <!-- Sticky Header -->
     <header class="sticky top-0 z-40 border-b border-[#3d2310]/10 bg-[#fffbf2]/95 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-6">
         <a href="#" class="flex items-center gap-2.5" aria-label="Beranda BeeZie Hotel Palembang">
           <img
-            src="/images/beezie-mark.png"
-            alt="Logo BeeZie Hotel"
-            width="65"
-            height="61"
-            class="h-8 w-auto object-contain"
+            src="/images/beezie-logo.png"
+            alt="Beezie Hotels Palembang"
+            width="175"
+            height="160"
+            class="h-11 w-auto object-contain drop-shadow-[0_1px_0_rgba(61,35,16,0.18)] sm:h-12"
           />
-          <div class="leading-none">
-            <span class="block text-sm font-bold tracking-[0.06em] uppercase text-[#3d2310]">
-              {HOTEL_INFO.shortName}
-            </span>
-            <span class="mt-0.5 block text-xs font-medium tracking-[0.08em] uppercase text-[#7c614c]">
-              Palembang
-            </span>
-          </div>
+          <span class="hidden border-l border-[#3d2310]/15 pl-2.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#7c614c] sm:inline">
+            Palembang
+          </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.08em] text-[#3d2310]">
-          <a href="#kamar" class="hover:text-[#b47d00] transition-colors">Kamar</a>
-          <a href="#fasilitas" class="hover:text-[#b47d00] transition-colors">Kafe &amp; Fasilitas</a>
-          <a href="#booking" class="hover:text-[#b47d00] transition-colors">Pesan Langsung</a>
-          <a href="#lokasi" class="hover:text-[#b47d00] transition-colors">Lokasi</a>
+        <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.09em] text-[#3d2310]">
+          <a href="#kamar" class="hover:text-[#8a5b00] transition-colors">Kamar</a>
+          <a href="#fasilitas" class="hover:text-[#8a5b00] transition-colors">Fasilitas</a>
+          <a href="#booking" class="hover:text-[#8a5b00] transition-colors">Ulasan</a>
+          <a href="#lokasi" class="hover:text-[#8a5b00] transition-colors">Lokasi</a>
         </nav>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <a
             data-wa-nav
             href={defaultWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="honey-btn hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#f4b41a] px-5 py-2 text-xs font-bold text-[#3d2310] hover:bg-[#dc9600]"
+            class="hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#3d2310] px-5 py-2.5 text-xs font-bold text-[#fffbf2] hover:bg-[#543b28] transition-colors"
           >
-            Chat Resepsionis
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            <span>Chat Resepsionis</span>
           </a>
 
           <button
@@ -86,7 +85,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
             type="button"
             aria-label="Buka menu"
             aria-expanded="false"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#3d2310]/15 bg-white text-[#3d2310] md:hidden"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#3d2310]/15 bg-white text-[#3d2310] md:hidden"
           >
             <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" x2="20" y1="12" y2="12" />
@@ -104,9 +103,9 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       <!-- Mobile Drawer -->
       <div id="mobile-menu-drawer" class="hidden border-t border-[#3d2310]/10 bg-[#fffbf2] px-4 py-4 md:hidden">
         <div class="flex flex-col gap-3 text-sm font-bold text-[#3d2310]">
-          <a href="#kamar" class="mobile-nav-link py-1">Pilihan Kamar</a>
-          <a href="#fasilitas" class="mobile-nav-link py-1">Kafe &amp; Fasilitas</a>
-          <a href="#booking" class="mobile-nav-link py-1">Pesan Langsung</a>
+          <a href="#kamar" class="mobile-nav-link py-1">Kamar</a>
+          <a href="#fasilitas" class="mobile-nav-link py-1">Fasilitas</a>
+          <a href="#booking" class="mobile-nav-link py-1">Ulasan &amp; Cek Tanggal</a>
           <a href="#lokasi" class="mobile-nav-link py-1">Lokasi &amp; FAQ</a>
           <a
             id="mobile-drawer-wa"
@@ -121,212 +120,157 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       </div>
     </header>
 
-    <main class="flex-1 pb-20 md:pb-0">
-      <!-- Non-Generic Hero: Editorial Masthead Statement + Wide Architectural Showcase -->
-      <section class="relative bg-gradient-to-b from-[#fffbf2] via-[#fffbf2] to-[#f8efe0] pt-8 pb-12 sm:pt-12 sm:pb-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <!-- Top Editorial Band (Asymmetric 7 : 5 Baseline Alignment) -->
-          <div class="hero-glide grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-            <div class="lg:col-span-7">
-              <p class="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#b47d00]">
-                26 Ilir · 5 Menit dari Palembang Indah Mall
+    <main class="flex-1">
+      <!-- Hero: Opsi 1 — Asymmetric Editorial Split (5:7 — Left Whitespace & Copy, Right Full 4:3 Showcase) -->
+      <section class="bg-[#fffbf2] pt-6 pb-10 sm:pt-8 sm:pb-12 lg:flex lg:min-h-[calc(100svh-64px)] lg:items-center lg:py-8">
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div class="hero-glide grid gap-5 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-5">
+            <div class="order-1 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
+              <p class="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b00]">
+                26 Ilir, Palembang · 5 Menit ke PIM
               </p>
-              <h1 class="text-[2.1rem] font-bold leading-[1.12] tracking-[-0.02em] text-[#3d2310] sm:text-5xl lg:text-[3.35rem]">
-                Anak Betah di Kamar, Orang Tua Santai di Pusat Kota.
+              <h1 class="text-[1.9rem] font-bold leading-[1.12] tracking-[-0.02em] text-[#3d2310] sm:text-4xl lg:text-[2.4rem] xl:text-[2.6rem]">
+                Satu Kamar untuk Orang Tua &amp; Anak,{" "}
+                <span class="text-[#8a5b00]">Lebih Hemat</span> Pesan Langsung.
               </h1>
             </div>
 
-            <div class="lg:col-span-5 lg:pb-1">
-              <p class="max-w-[46ch] text-base leading-[1.6] text-[#543b28]">
-                Tidur bareng tanpa pesan dua kamar. Tersedia{" "}
-                <strong class="font-semibold text-[#3d2310]">kamar Family berperosotan kayu</strong>{" "}
-                dan kafe santai di lantai dasar.
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-4">
-                <a
-                  id="hero-wa-cta"
-                  href={heroWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="honey-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b41a] px-6 py-3 text-sm font-bold text-[#3d2310] hover:bg-[#dc9600]"
-                >
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                  </svg>
-                  <span>Tanya Tanggal &amp; Tarif via WA</span>
-                </a>
-                <a
-                  href="#kamar"
-                  class="inline-flex items-center gap-1.5 text-sm font-bold text-[#3d2310] hover:text-[#b47d00] transition-colors"
-                >
-                  Lihat semua kamar
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
+            <div class="order-2 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <div class="overflow-hidden rounded-3xl bg-[#f3e6cf] shadow-[0_24px_54px_-20px_rgba(61,35,16,0.16)]">
+                <img
+                  src="/images/03-family-loft-slide.webp"
+                  alt="Kamar Family Beezie Hotels Palembang dengan kasur King, bunk bed, dan perosotan kayu anak"
+                  width="1024"
+                  height="768"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="aspect-[4/3] w-full object-cover object-center lg:max-h-[calc(100svh-136px)]"
+                />
               </div>
-              <p class="mt-2.5 text-xs text-[#7c614c]">
-                Tanpa DP saat bertanya · Bisa request late check-out
-              </p>
             </div>
-          </div>
 
-          <!-- Wide Unobscured Architectural Showcase Below Masthead -->
-          <div class="relative mt-7 sm:mt-9">
-            <svg
-              class="pointer-events-none absolute -top-4 -right-4 z-0 hidden h-20 w-20 sm:block"
-              viewBox="0 0 100 100"
-              fill="none"
-              aria-hidden="true"
-            >
-              <polygon points="30,10 70,10 90,50 70,90 30,90 10,50" stroke="#3d2310" stroke-opacity="0.14" stroke-width="1.5" />
-            </svg>
-            <div class="relative z-10 overflow-hidden rounded-3xl bg-[#f3e6cf] shadow-[0_24px_54px_-20px_rgba(61,35,16,0.2)]">
-              <img
-                src="/images/03-family-loft-slide.webp"
-                alt="Kamar Family BeeZie Hotel Palembang dengan kasur King, bunk bed, dan perosotan kayu anak"
-                width="1024"
-                height="768"
-                fetchpriority="high"
-                decoding="async"
-                class="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/9] lg:aspect-[21/10]"
-              />
+            <div class="order-3 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+              <p class="mb-4 text-sm leading-[1.6] text-[#543b28] sm:text-[15px]">
+                Kamar Family berperosotan hingga Loft dua lantai, sudah termasuk sarapan.
+              </p>
+              <a
+                id="hero-wa-cta"
+                href={heroWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="honey-btn flex w-full items-center justify-center gap-2 rounded-full bg-[#f4b41a] px-6 py-3.5 text-sm font-bold text-[#3d2310] hover:bg-[#dc9600] sm:w-auto lg:w-full"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>Tanya Tanggal &amp; Tarif via WA</span>
+              </a>
+              <p class="mt-3 flex items-center justify-center gap-1.5 text-xs font-medium text-[#7c614c] lg:justify-start">
+                <svg class="h-3.5 w-3.5 shrink-0 text-[#f4b41a]" viewBox="0 0 24 24" fill="currentColor" stroke="#8a5b00" stroke-width="1.5" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span><strong class="font-bold text-[#3d2310]">8.8–9.5/10</strong> di Tiket &amp; Agoda · Tanpa DP</span>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Stacked Editorial Room Showcase (#kamar — Wide Gallery + Bottom Spec Row, Not 50/50) -->
+      <!-- Section 2: 2x2 Editorial Room Grid (#kamar — All 4 Rooms Visible, 4:3 Uncropped) -->
       <section id="kamar" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-        <div data-reveal="up" class="flex flex-col gap-6 border-b border-[#3d2310]/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-[48ch]">
+        <div data-reveal="up" class="border-b border-[#3d2310]/10 pb-6">
+          <div class="max-w-[54ch]">
             <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-4xl">
-              Pilih Kamar yang Pas untuk Keluarga
+              Pilih Kamar Sesuai Kebutuhan Perjalanan
             </h2>
-            <p class="mt-2 text-base leading-[1.6] text-[#7c614c]">
-              Semua foto diambil langsung dari kamar hotel.
+            <p class="mt-2.5 text-base leading-[1.6] text-[#7c614c]">
+              Foto asli kamar hotel. Pilih sesuai kebutuhan menginap Anda.
             </p>
           </div>
+        </div>
 
-          <div
-            role="tablist"
-            aria-label="Pilihan tipe kamar BeeZie Hotel"
-            class="flex flex-wrap gap-x-6 gap-y-2"
-          >
-            {ROOMS.map((room, idx) => {
-              const selected = room.id === defaultRoom.id;
-              return (
-                <button
-                  id={`room-tab-${room.id}`}
-                  type="button"
-                  role="tab"
-                  aria-controls="room-detail-panel"
-                  data-room-tab={room.id}
-                  aria-selected={selected ? "true" : "false"}
-                  class={`inline-flex items-center gap-2 border-b-2 pb-1.5 text-left text-sm font-bold transition-colors ${
-                    selected
-                      ? "border-[#3d2310] text-[#3d2310]"
-                      : "border-transparent text-[#7c614c] hover:text-[#3d2310]"
-                  }`}
-                >
-                  <span
-                    data-room-hex={room.id}
-                    class={`hex-badge tabular-nums inline-flex h-6 w-7 items-center justify-center text-xs font-bold transition-colors ${
-                      selected
-                        ? "bg-[#f4b41a] text-[#3d2310]"
-                        : "bg-[#f8efe0] text-[#7c614c]"
-                    }`}
-                  >
+        <div class="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {ROOMS.map((room, idx) => {
+            const roomWaUrl = buildHotelWaUrl(
+              `Halo Resepsionis ${HOTEL_INFO.name}, saya mau tanya tanggal kosong dan tarif kamar ${room.label}. Apakah ada promo pesan langsung?`
+            );
+            return (
+              <article data-reveal="up" style={`transition-delay: ${idx * 70}ms;`} class="flex flex-col">
+                <div class="overflow-hidden rounded-2xl bg-[#f8efe0]">
+                  <img
+                    src={room.image}
+                    alt={room.imageAlt}
+                    width="1024"
+                    height="768"
+                    loading="eager"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                  />
+                </div>
+
+                <div class="mt-4 flex items-center gap-2.5">
+                  <span class="hex-badge tabular-nums inline-flex h-6 w-7 shrink-0 items-center justify-center bg-[#f8efe0] text-xs font-bold text-[#3d2310]">
                     0{idx + 1}
                   </span>
-                  <span>{room.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  <span class="text-xs font-bold uppercase tracking-[0.09em] text-[#8a5b00]">
+                    {room.badge}
+                  </span>
+                </div>
 
-        <!-- Wide Gallery Frame + Editorial 3-Part Spec Strip Beneath -->
-        <div
-          id="room-detail-panel"
-          role="tabpanel"
-          aria-labelledby={`room-tab-${defaultRoom.id}`}
-          data-reveal="up"
-          style="transition-delay: 140ms;"
-          class="mt-8"
-        >
-          <div class="overflow-hidden rounded-2xl bg-[#f8efe0]">
-            <img
-              id="room-image"
-              src={defaultRoom.image}
-              alt={defaultRoom.imageAlt}
-              width="1024"
-              height="680"
-              loading="eager"
-              decoding="async"
-              class="aspect-[16/10] w-full object-cover object-center lg:aspect-[21/9]"
-            />
-          </div>
+                <h3 class="font-display mt-2 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310]">
+                  {room.label}
+                </h3>
 
-          <div class="mt-7 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div class="lg:col-span-6">
-              <p id="room-badge" class="inline-block rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#78350f]">
-                {defaultRoom.badge}
-              </p>
-              <h3
-                id="room-headline"
-                class="font-display mt-3 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl"
-              >
-                {defaultRoom.headline}
-              </h3>
-              <p
-                id="room-summary"
-                class="mt-2.5 max-w-[56ch] text-base leading-[1.6] text-[#543b28]"
-              >
-                {defaultRoom.summary}
-              </p>
-            </div>
+                <p class="mt-2 max-w-[52ch] text-sm leading-[1.6] text-[#543b28]">
+                  {room.summary}
+                </p>
 
-            <div class="lg:col-span-6">
-              <ul id="room-highlights" class="divide-y divide-[#3d2310]/10 border-y border-[#3d2310]/10 text-sm text-[#543b28]">
-                {defaultRoom.highlights.map((hl) => (
-                  <li class="py-2.5">{hl}</li>
-                ))}
-              </ul>
+                <p class="mt-2.5 text-xs font-semibold text-[#7c614c]">
+                  {room.shortMeta}
+                </p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-4">
-                <a
-                  id="room-wa-cta"
-                  href={defaultWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="honey-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#f4b41a] px-6 py-3 text-sm font-bold text-[#3d2310] hover:bg-[#dc9600]"
-                >
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                  </svg>
-                  <span id="room-wa-label">Tanya Tarif {defaultRoom.label}</span>
-                </a>
-                <span class="text-xs text-[#7c614c]">
-                  Respon ramah resepsionis 24 jam
-                </span>
-              </div>
-            </div>
-          </div>
+                <div class="mt-4 border-t border-[#3d2310]/10 pt-1">
+                  <a
+                    href={roomWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event={`room_wa_${room.id}`}
+                    class="group inline-flex min-h-[44px] items-center gap-1.5 py-2.5 text-sm font-bold text-[#3d2310] hover:text-[#8a5b00] transition-colors"
+                  >
+                    <span>Tanya Tarif {room.label}</span>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      <!-- Section 3: Staggered Editorial Cafe & Dining (#fasilitas — Offset Vertical Rhythm) -->
+      <!-- Section 3: Your Stay Includes + Staggered Asymmetric Duo (#fasilitas) -->
       <section id="fasilitas" class="border-y border-[#3d2310]/10 bg-[#f8efe0] py-14 md:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <div data-reveal="up" class="max-w-[54ch]">
-            <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl">
-              Ngopi Santai &amp; Sarapan Hangat Tanpa Keluar Hotel
-            </h2>
-            <p class="mt-3 text-base leading-[1.6] text-[#7c614c]">
-              Sambil menunggu jadwal check-in atau menemani sarapan pagi anak, area kafe dan resto hotel siap menyambut dengan suasana santai.
-            </p>
+          <div data-reveal="up" class="border-b border-[#3d2310]/10 pb-6">
+            <div class="max-w-[54ch]">
+              <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-4xl">
+                Yang Sudah Termasuk Saat Menginap
+              </h2>
+              <p class="mt-2.5 text-base leading-[1.6] text-[#7c614c]">
+                Mulai dari sarapan pagi, tempat ngopi di lobi, sampai Wi-Fi cepat untuk kerja.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-[#3d2310]">
+              <span>Sarapan Pagi Gratis</span>
+              <span aria-hidden="true" class="text-[#3d2310]/30">·</span>
+              <span>Wi-Fi Cepat di Semua Kamar</span>
+              <span aria-hidden="true" class="text-[#3d2310]/30">·</span>
+              <span>Resepsionis 24 Jam</span>
+              <span aria-hidden="true" class="text-[#3d2310]/30">·</span>
+              <span>Parkir Tamu</span>
+            </div>
           </div>
 
           <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -342,7 +286,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   class="aspect-[16/10] w-full object-cover object-center"
                 />
               </div>
-              <h3 class="mt-4 text-lg font-bold text-[#3d2310]">{FACILITIES[0].title}</h3>
+              <h3 class="font-display mt-4 text-xl font-bold text-[#3d2310]">{FACILITIES[0].title}</h3>
               <p class="mt-1 max-w-[52ch] text-sm leading-[1.6] text-[#543b28]">{FACILITIES[0].description}</p>
             </div>
 
@@ -358,7 +302,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   class="aspect-[4/3] w-full object-cover object-center"
                 />
               </div>
-              <h3 class="mt-4 text-lg font-bold text-[#3d2310]">{FACILITIES[1].title}</h3>
+              <h3 class="font-display mt-4 text-xl font-bold text-[#3d2310]">{FACILITIES[1].title}</h3>
               <p class="mt-1 max-w-[56ch] text-sm leading-[1.6] text-[#543b28]">{FACILITIES[1].description}</p>
             </div>
           </div>
@@ -366,209 +310,236 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
           <div
             data-reveal="up"
             style="transition-delay: 280ms;"
-            class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#3d2310]/10 pt-5 text-sm text-[#3d2310]"
+            class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#3d2310]/10 pt-5 text-sm text-[#543b28]"
           >
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
-              <span>Kolam Renang Outdoor Ramah Anak</span>
-              <span aria-hidden="true" class="text-[#3d2310]/30">·</span>
-              <span>Wi-Fi Cepat di Semua Kamar</span>
-              <span aria-hidden="true" class="text-[#3d2310]/30">·</span>
-              <span>Resepsionis 24 Jam &amp; Parkir Tamu</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span>Tersedia juga kolam renang rooftop dan ruang meeting/private.</span>
+              <a
+                href={buildHotelWaUrl(`Halo Resepsionis ${HOTEL_INFO.name}, saya mau tanya jam akses kolam renang rooftop atau ketersediaan ruang meeting.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#3d2310]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#3d2310] hover:bg-[#fffbf2] transition-colors"
+              >
+                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>Tanya jadwal akses via WA</span>
+              </a>
             </div>
             <span class="tabular-nums text-xs font-semibold text-[#7c614c]">Check-in mulai {HOTEL_INFO.checkInTime}</span>
           </div>
         </div>
       </section>
 
-      <!-- Section 4: Centered Sanctuary Direct-Booking Block (#booking — Breaks Side-by-Side Rhythm) -->
+      <!-- Section 4: Asymmetric Split — Social Proof & Risk Reversal (5 cols) + WA Checker Form (7 cols) -->
       <section id="booking" class="border-b border-[#3d2310]/10 bg-[#fffbf2] py-14 md:py-20">
-        <div class="mx-auto max-w-4xl px-4 sm:px-6">
-          <div data-reveal="up" class="text-center">
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#b47d00]">
-              Kenapa Pesan Langsung?
-            </p>
-            <h2 class="mt-2 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-4xl">
-              Harga Lebih Ramah &amp; Lebih Fleksibel untuk Keluarga.
-            </h2>
-            <p class="mx-auto mt-3 max-w-[56ch] text-base leading-[1.6] text-[#543b28]">
-              Harga lebih ramah dari aplikasi karena langsung ke tim hotel—plus gampang atur kamar sebelahan untuk keluarga besar.
-            </p>
-          </div>
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <!-- Left (5 cols): Verified Review Summary + 3 Risk Reversal Guarantees -->
+            <div data-reveal="up" class="lg:col-span-5">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b00]">
+                Ulasan &amp; Pesan Langsung
+              </p>
+              <h2 class="mt-2 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl">
+                Kenapa Tamu Memilih Pesan Langsung?
+              </h2>
 
-          <!-- 3 Horizontal Direct Perks -->
-          <div data-reveal="up" style="transition-delay: 100ms;" class="mt-9 grid gap-6 border-y border-[#3d2310]/10 py-6 sm:grid-cols-3">
-            {DIRECT_BENEFITS.map((item) => (
-              <div>
-                <h3 class="text-sm font-bold text-[#3d2310]">{item.title}</h3>
-                <p class="mt-1 text-sm leading-[1.55] text-[#7c614c]">{item.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <!-- Centered Custom Date & Room Checker -->
-          <div data-reveal="up" style="transition-delay: 180ms;" class="mt-9 rounded-3xl border border-[#3d2310]/10 bg-white p-6 shadow-[0_18px_46px_-18px_rgba(61,35,16,0.12)] sm:p-8">
-            <h3 class="font-display text-xl font-bold text-[#3d2310]">
-              Mau cek tanggal kosong? Langsung kirim ke resepsionis:
-            </h3>
-            <p class="mt-1 text-xs text-[#7c614c]">
-              Pilih perkiraan kamar dan tanggal — pesan WhatsApp langsung terisi otomatis.
-            </p>
-
-            <div class="mt-6 grid gap-4 sm:grid-cols-2">
-              <div class="sm:col-span-2">
-                <span class="block text-xs font-bold text-[#543b28]">
-                  Tipe Kamar
-                </span>
-                <div class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="radiogroup" aria-label="Pilih tipe kamar">
-                  {ROOMS.map((room, idx) => {
-                    const selected = room.id === defaultRoom.id;
-                    return (
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={selected ? "true" : "false"}
-                        data-booking-room={room.id}
-                        class={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
-                          selected
-                            ? "border-[#3d2310] bg-[#fef3c7]/65 text-[#3d2310] shadow-xs"
-                            : "border-[#3d2310]/15 bg-[#fffbf2] text-[#543b28] hover:border-[#3d2310]/35 hover:bg-[#f8efe0]/70"
-                        }`}
-                      >
-                        <span
-                          data-booking-hex={room.id}
-                          class={`hex-badge tabular-nums inline-flex h-5 w-6 shrink-0 items-center justify-center text-xs font-bold ${
-                            selected ? "bg-[#f4b41a] text-[#3d2310]" : "bg-[#f8efe0] text-[#7c614c]"
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span class="truncate">{room.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label for="booking-checkin" class="block text-xs font-bold text-[#543b28]">
-                  Tanggal Check-in
-                </label>
-                <div
-                  data-date-trigger="booking-checkin"
-                  class="relative mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
-                >
-                  <span id="booking-checkin-display" class="tabular-nums">Sab, 26 Des 2026</span>
-                  <svg class="h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="18" height="18" x="3" y="4" rx="2" />
-                    <path d="M16 2v4" />
-                    <path d="M8 2v4" />
-                    <path d="M3 10h18" />
+              <!-- Real Public Review Anchor -->
+              <div class="mt-6 rounded-2xl border border-[#3d2310]/10 bg-[#f8efe0]/60 p-5">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#3d2310]">
+                  <svg class="h-4 w-4 shrink-0 text-[#f4b41a]" viewBox="0 0 24 24" fill="currentColor" stroke="#8a5b00" stroke-width="1.5" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                   </svg>
-                  <input
-                    id="booking-checkin"
-                    type="date"
-                    class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
-                  />
+                  <span>8.8–9.5/10 di Tiket.com &amp; Agoda</span>
                 </div>
-              </div>
-              <div>
-                <label for="booking-checkout" class="block text-xs font-bold text-[#543b28]">
-                  Tanggal Check-out
-                </label>
-                <div
-                  data-date-trigger="booking-checkout"
-                  class="relative mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
-                >
-                  <span id="booking-checkout-display" class="tabular-nums">Min, 27 Des 2026</span>
-                  <svg class="h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="18" height="18" x="3" y="4" rx="2" />
-                    <path d="M16 2v4" />
-                    <path d="M8 2v4" />
-                    <path d="M3 10h18" />
-                  </svg>
-                  <input
-                    id="booking-checkout"
-                    type="date"
-                    class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
-                  />
-                </div>
+                <p class="mt-2 text-sm leading-[1.6] text-[#543b28]">
+                  “Dekat PIM dan pusat kuliner, kamar bersih dengan desain modern, staf resepsionis ramah, dan sarapannya enak.”
+                </p>
+                <p class="mt-1.5 text-xs font-medium text-[#7c614c]">
+                  Ringkasan ulasan tamu publik
+                </p>
               </div>
 
-              <div>
-                <span class="block text-xs font-bold text-[#543b28]">Tamu Dewasa</span>
-                <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3 py-2">
-                  <button type="button" data-guest-step="adults:-1" aria-label="Kurangi tamu dewasa" class="h-7 w-7 rounded-lg text-sm font-bold text-[#3d2310] hover:bg-[#f8efe0]">−</button>
-                  <span id="guest-adults-val" class="tabular-nums text-sm font-bold text-[#3d2310]">2</span>
-                  <button type="button" data-guest-step="adults:1" aria-label="Tambah tamu dewasa" class="h-7 w-7 rounded-lg text-sm font-bold text-[#3d2310] hover:bg-[#f8efe0]">+</button>
-                </div>
-              </div>
-              <div>
-                <span class="block text-xs font-bold text-[#543b28]">Anak-anak</span>
-                <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3 py-2">
-                  <button type="button" data-guest-step="children:-1" aria-label="Kurangi tamu anak" class="h-7 w-7 rounded-lg text-sm font-bold text-[#3d2310] hover:bg-[#f8efe0]">−</button>
-                  <span id="guest-children-val" class="tabular-nums text-sm font-bold text-[#3d2310]">1</span>
-                  <button type="button" data-guest-step="children:1" aria-label="Tambah tamu anak" class="h-7 w-7 rounded-lg text-sm font-bold text-[#3d2310] hover:bg-[#f8efe0]">+</button>
-                </div>
-              </div>
+              <!-- 3 Risk Reversal Points -->
+              <ul class="mt-6 divide-y divide-[#3d2310]/10 border-y border-[#3d2310]/10">
+                {DIRECT_BENEFITS.map((item) => (
+                  <li class="py-3.5">
+                    <h3 class="text-sm font-bold text-[#3d2310]">{item.title}</h3>
+                    <p class="mt-1 text-sm leading-[1.55] text-[#7c614c]">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <a
-                id="booking-bar-wa"
-                href={defaultWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="honey-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b41a] px-7 py-3.5 text-sm font-bold text-[#3d2310] hover:bg-[#dc9600]"
-              >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                </svg>
-                <span>Chat Resepsionis (Fast Response)</span>
-              </a>
-              <span class="text-xs text-[#7c614c]">
-                Tanpa DP · Bisa tanya promo dulu
-              </span>
+            <!-- Right (7 cols): Custom Date & Room Checker -->
+            <div data-reveal="up" style="transition-delay: 120ms;" class="rounded-3xl border border-[#3d2310]/10 bg-white shadow-[0_18px_46px_-18px_rgba(61,35,16,0.12)] lg:col-span-7">
+              <div class="p-6 sm:p-8">
+                <h3 class="font-display text-xl font-bold text-[#3d2310]">
+                  Cek Tanggal Kosong Langsung ke Resepsionis
+                </h3>
+                <p class="mt-1 text-xs text-[#7c614c]">
+                  Pilih tipe kamar, tanggal menginap, dan jumlah tamu. Pesan WhatsApp akan terisi otomatis.
+                </p>
+
+                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div class="sm:col-span-2">
+                    <span class="block text-xs font-bold text-[#543b28]">
+                      Tipe Kamar
+                    </span>
+                    <div class="mt-2 grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Pilih tipe kamar">
+                      {ROOMS.map((room, idx) => {
+                        const selected = room.id === defaultRoom.id;
+                        return (
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={selected ? "true" : "false"}
+                            data-booking-room={room.id}
+                            class={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
+                              selected
+                                ? "border-[#3d2310] bg-[#fef3c7]/65 text-[#3d2310] shadow-xs"
+                                : "border-[#3d2310]/15 bg-[#fffbf2] text-[#543b28] hover:border-[#3d2310]/35 hover:bg-[#f8efe0]/70"
+                            }`}
+                          >
+                            <span
+                              data-booking-hex={room.id}
+                              class={`hex-badge tabular-nums inline-flex h-5 w-6 shrink-0 items-center justify-center text-xs font-bold ${
+                                selected ? "bg-[#f4b41a] text-[#3d2310]" : "bg-[#f8efe0] text-[#7c614c]"
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span class="truncate">{room.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="booking-checkin" class="block text-xs font-bold text-[#543b28]">
+                      Tanggal Check-in
+                    </label>
+                    <div
+                      data-date-trigger="booking-checkin"
+                      class="relative mt-1.5 flex min-h-[46px] items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
+                    >
+                      <span id="booking-checkin-display" class="tabular-nums">Sab, 26 Des 2026</span>
+                      <svg class="h-4 w-4 shrink-0 text-[#8a5b00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <input
+                        id="booking-checkin"
+                        type="date"
+                        class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="booking-checkout" class="block text-xs font-bold text-[#543b28]">
+                      Tanggal Check-out
+                    </label>
+                    <div
+                      data-date-trigger="booking-checkout"
+                      class="relative mt-1.5 flex min-h-[46px] items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
+                    >
+                      <span id="booking-checkout-display" class="tabular-nums">Min, 27 Des 2026</span>
+                      <svg class="h-4 w-4 shrink-0 text-[#8a5b00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <input
+                        id="booking-checkout"
+                        type="date"
+                        class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-bold text-[#543b28]">Tamu Dewasa</span>
+                    <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] p-1">
+                      <button type="button" data-guest-step="adults:-1" aria-label="Kurangi tamu dewasa" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-base font-bold text-[#3d2310] hover:bg-[#f8efe0]">−</button>
+                      <span id="guest-adults-val" class="tabular-nums text-sm font-bold text-[#3d2310]">2</span>
+                      <button type="button" data-guest-step="adults:1" aria-label="Tambah tamu dewasa" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-base font-bold text-[#3d2310] hover:bg-[#f8efe0]">+</button>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-bold text-[#543b28]">Anak-anak</span>
+                    <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] p-1">
+                      <button type="button" data-guest-step="children:-1" aria-label="Kurangi tamu anak" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-base font-bold text-[#3d2310] hover:bg-[#f8efe0]">−</button>
+                      <span id="guest-children-val" class="tabular-nums text-sm font-bold text-[#3d2310]">1</span>
+                      <button type="button" data-guest-step="children:1" aria-label="Tambah tamu anak" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-base font-bold text-[#3d2310] hover:bg-[#f8efe0]">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <a
+                    id="booking-bar-wa"
+                    href={defaultWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="honey-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b41a] px-7 py-3.5 text-sm font-bold text-[#3d2310] hover:bg-[#dc9600]"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span>Kirim ke WhatsApp Resepsionis</span>
+                  </a>
+                  <span class="text-xs text-[#7c614c]">
+                    Tanpa DP saat bertanya · <bdi class="tabular-nums">0812-1818-2033</bdi>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 5: Lokasi Strategis & FAQ (#lokasi — Stacked Sanctuary Layout) -->
+      <!-- Section 5: Asymmetric Split — Location & Facade (5 cols) + Operational FAQ (7 cols) -->
       <section id="lokasi" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-        <!-- Horizontal Location Feature Band -->
-        <div data-reveal="up" class="grid gap-8 rounded-3xl bg-[#f8efe0] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div class="overflow-hidden rounded-2xl bg-[#efe3cd] lg:col-span-5">
-            <img
-              src="/images/01-exterior-night.webp"
-              alt="Tampak malam gedung BeeZie Hotel Palembang di Jalan Pangeran SW Subekti"
-              width="1200"
-              height="900"
-              loading="eager"
-              decoding="async"
-              class="aspect-[4/3] w-full object-cover object-center"
-            />
-          </div>
-          <div class="lg:col-span-7">
-            <span class="text-xs font-bold uppercase tracking-[0.08em] text-[#b47d00]">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <!-- Left (5 cols): Exterior Night Facade + Address & Proximity + Maps Link -->
+          <div data-reveal="up" class="rounded-3xl bg-[#f8efe0] p-6 sm:p-7 lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl bg-[#efe3cd]">
+              <img
+                src="/images/01-exterior-night.webp"
+                alt="Tampak malam gedung Beezie Hotels Palembang di Jalan Pangeran SW Subekti"
+                width="1200"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover object-center"
+              />
+            </div>
+
+            <p class="mt-5 text-xs font-bold uppercase tracking-[0.11em] text-[#8a5b00]">
               Lokasi Pusat Kota
-            </span>
-            <h2 class="mt-1.5 text-2xl font-bold leading-[1.2] text-[#3d2310] sm:text-3xl">
+            </p>
+            <h2 class="mt-1.5 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310]">
               {HOTEL_INFO.name}
             </h2>
-            <p class="mt-2.5 max-w-[56ch] text-base leading-[1.6] text-[#543b28]">
+            <p class="mt-2 text-sm leading-[1.6] text-[#543b28]">
               {HOTEL_INFO.address}
             </p>
-            <p class="mt-1 text-xs font-semibold text-[#7c614c]">
-              {HOTEL_INFO.landmark}
-            </p>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-[#3d2310]">
+              <span class="rounded-full border border-[#3d2310]/15 bg-white/80 px-3 py-1">5 Menit ke PIM</span>
+              <span class="rounded-full border border-[#3d2310]/15 bg-white/80 px-3 py-1">Dekat Kambang Iwak</span>
+            </div>
 
-            <div class="mt-6 flex flex-wrap gap-3">
+            <div class="mt-5">
               <a
                 href={HOTEL_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-event="maps_location"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#3d2310]/15 bg-white px-5 py-2.5 text-xs font-bold text-[#3d2310] hover:bg-[#fffbf2] transition-colors"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-[#3d2310]/20 bg-white px-5 py-2.5 text-xs font-bold text-[#3d2310] hover:bg-[#fffbf2] transition-colors sm:w-auto"
               >
                 <span>Buka Google Maps</span>
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -577,107 +548,121 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   <line x1="10" x2="21" y1="14" y2="3" />
                 </svg>
               </a>
+            </div>
+          </div>
+
+          <!-- Right (7 cols): Operational FAQ Accordion -->
+          <div data-reveal="up" style="transition-delay: 120ms;" class="lg:col-span-7">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b00]">
+              Informasi Menginap
+            </p>
+            <h2 class="mt-2 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl">
+              Pertanyaan Sebelum Menginap
+            </h2>
+            <p class="mt-2 text-sm text-[#7c614c]">
+              Info praktis soal parkir, jam check-in, tipe kamar, dan kontak resepsionis.
+            </p>
+
+            <div class="mt-6 divide-y divide-[#3d2310]/10 border-y border-[#3d2310]/10">
+              {FAQS.map((faq, index) => {
+                const isOpen = index === 0;
+                return (
+                  <div class="py-2" data-faq-item={index}>
+                    <button
+                      type="button"
+                      data-faq-btn={index}
+                      aria-expanded={isOpen ? "true" : "false"}
+                      class="flex min-h-[44px] w-full items-center justify-between gap-4 py-2 text-left font-bold leading-[1.4] text-[#3d2310]"
+                    >
+                      <span>{faq.question}</span>
+                      <svg
+                        data-faq-chevron={index}
+                        class={`h-5 w-5 shrink-0 text-[#7c614c] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                    <p
+                      data-faq-answer={index}
+                      class={`mt-2.5 max-w-[62ch] text-sm leading-[1.6] text-[#543b28] ${isOpen ? "" : "hidden"}`}
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3 text-sm text-[#543b28]">
+              <span>Masih ada pertanyaan lain?</span>
               <a
                 id="location-wa-cta"
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="honey-btn inline-flex items-center gap-1.5 rounded-full bg-[#f4b41a] px-5 py-2.5 text-xs font-bold text-[#3d2310] hover:bg-[#dc9600]"
+                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#3d2310]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#3d2310] hover:bg-[#f8efe0] transition-colors"
               >
-                <span>Chat Resepsionis</span>
+                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>Tanya resepsionis via WA</span>
               </a>
             </div>
-          </div>
-        </div>
-
-        <!-- Centered Editorial FAQ -->
-        <div data-reveal="up" style="transition-delay: 120ms;" class="mx-auto mt-14 max-w-3xl">
-          <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl">
-            Pertanyaan Sebelum Menginap
-          </h2>
-          <p class="mt-2 text-sm text-[#7c614c]">
-            Hal yang paling sering ditanyakan tamu keluarga sebelum menginap.
-          </p>
-
-          <div class="mt-6 divide-y divide-[#3d2310]/10 border-y border-[#3d2310]/10">
-            {FAQS.map((faq, index) => {
-              const isOpen = index === 0;
-              return (
-                <div class="py-4" data-faq-item={index}>
-                  <button
-                    type="button"
-                    data-faq-btn={index}
-                    aria-expanded={isOpen ? "true" : "false"}
-                    class="flex w-full items-center justify-between gap-4 text-left font-bold leading-[1.4] text-[#3d2310]"
-                  >
-                    <span>{faq.question}</span>
-                    <svg
-                      data-faq-chevron={index}
-                      class={`h-5 w-5 shrink-0 text-[#7c614c] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
-                  <p
-                    data-faq-answer={index}
-                    class={`mt-2.5 max-w-[62ch] text-sm leading-[1.6] text-[#543b28] ${isOpen ? "" : "hidden"}`}
-                  >
-                    {faq.answer}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
     </main>
 
     <!-- Warm Sand Footer -->
-    <footer class="border-t border-[#3d2310]/10 bg-[#f5ecd8] py-8 pb-24 text-[#3d2310] md:pb-8">
+    <footer class="border-t border-[#3d2310]/10 bg-[#f5ecd8] py-8 text-[#3d2310]">
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div>
-          <p class="font-bold">{HOTEL_INFO.name}</p>
-          <p class="text-xs text-[#7c614c]">{HOTEL_INFO.tagline} · <bdi class="tabular-nums">{HOTEL_INFO.waDisplay}</bdi></p>
+        <div class="flex items-center gap-3">
+          <img
+            src="/images/beezie-mark.png"
+            alt="Logo Beezie Hotels"
+            width="65"
+            height="61"
+            class="h-8 w-auto shrink-0 object-contain"
+          />
+          <div>
+            <p class="font-bold">{HOTEL_INFO.name}</p>
+            <p class="text-xs text-[#7c614c]">{HOTEL_INFO.tagline} · <bdi class="tabular-nums">{HOTEL_INFO.waDisplay}</bdi></p>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-5 text-xs font-bold text-[#3d2310]">
-          <a href={HOTEL_INFO.igUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#b47d00] hover:underline underline-offset-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-bold text-[#3d2310]">
+          <a href={HOTEL_INFO.igUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center py-2 hover:text-[#8a5b00] hover:underline underline-offset-4">
             {HOTEL_INFO.igHandle}
           </a>
-          <a href={`mailto:${HOTEL_INFO.email}`} class="hover:text-[#b47d00] hover:underline underline-offset-4">
+          <a href={`mailto:${HOTEL_INFO.email}`} class="inline-flex min-h-[44px] items-center py-2 hover:text-[#8a5b00] hover:underline underline-offset-4">
             {HOTEL_INFO.email}
           </a>
-          <a href={HOTEL_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#b47d00] hover:underline underline-offset-4">
+          <a href={HOTEL_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center py-2 hover:text-[#8a5b00] hover:underline underline-offset-4">
             Google Maps
           </a>
         </div>
       </div>
     </footer>
 
-    <!-- Sticky Mobile Bottom Bar -->
-    <div id="sticky-mobile-wrapper" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full opacity-0 transition-all duration-200 md:hidden">
-      <div id="sticky-mobile-inner" class="pointer-events-none flex items-center justify-between gap-3 border-t border-[#3d2310]/15 bg-[#fffbf2]/95 px-4 py-3 backdrop-blur-md shadow-[0_-8px_24px_-8px_rgba(61,35,16,0.12)]">
-        <div class="min-w-0">
-          <p class="truncate text-xs font-bold text-[#3d2310]">{HOTEL_INFO.shortName}</p>
-          <p id="sticky-room-name" class="truncate text-xs text-[#7c614c]">{defaultRoom.label}</p>
-        </div>
-        <a
-          id="sticky-wa-cta"
-          href={defaultWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="honey-btn inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f4b41a] px-4 py-2 text-xs font-bold text-[#3d2310]"
-        >
-          Chat WA
-        </a>
-      </div>
-    </div>
+    <!-- Thumb-Zone Floating WA Pill (Mobile Only, appears after scrolling past Hero) -->
+    <a
+      id="mobile-thumb-wa"
+      href={defaultWaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="honey-btn pointer-events-none fixed right-4 bottom-4 z-40 inline-flex min-h-[44px] translate-y-4 items-center gap-2 rounded-full bg-[#f4b41a] px-5 py-2.5 text-xs font-bold text-[#3d2310] opacity-0 transition-all duration-200 md:hidden"
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+      <span>Tanya via WA</span>
+    </a>
 
     <script define:vars={{ HOTEL_INFO, ROOMS }}>
       let activeRoomId = ROOMS[1].id;
@@ -753,7 +738,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         document.querySelectorAll("[data-booking-room]").forEach((btn) => {
           const selected = btn.getAttribute("data-booking-room") === activeRoomId;
           btn.setAttribute("aria-checked", String(selected));
-          btn.className = `flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
+          btn.className = `flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
             selected
               ? "border-[#3d2310] bg-[#fef3c7]/65 text-[#3d2310] shadow-xs"
               : "border-[#3d2310]/15 bg-[#fffbf2] text-[#543b28] hover:border-[#3d2310]/35 hover:bg-[#f8efe0]/70"
@@ -778,93 +763,16 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         if (adultsEl) adultsEl.textContent = String(adults);
         if (childrenEl) childrenEl.textContent = String(children);
 
-        ["#booking-bar-wa", "#hero-wa-cta", "#room-wa-cta", "#location-wa-cta", "#sticky-wa-cta", "[data-wa-nav]", "#mobile-drawer-wa"].forEach((sel) => {
+        ["#booking-bar-wa", "#hero-wa-cta", "#location-wa-cta", "[data-wa-nav]", "#mobile-drawer-wa", "#mobile-thumb-wa"].forEach((sel) => {
           const el = document.querySelector(sel);
           if (el) el.setAttribute("href", url);
         });
-
-        const roomWaLabel = document.getElementById("room-wa-label");
-        const stickyRoom = document.getElementById("sticky-room-name");
-        if (roomWaLabel) roomWaLabel.textContent = `Tanya Tarif ${room.label}`;
-        if (stickyRoom) stickyRoom.textContent = room.label;
       }
-
-      function syncRoomUI(animate = false) {
-        const room = ROOMS.find((r) => r.id === activeRoomId) || ROOMS[0];
-
-        document.querySelectorAll("[data-room-tab]").forEach((tab) => {
-          const selected = tab.getAttribute("data-room-tab") === activeRoomId;
-          tab.setAttribute("aria-selected", String(selected));
-          tab.className = `inline-flex items-center gap-2 border-b-2 pb-1.5 text-left text-sm font-bold transition-colors ${
-            selected
-              ? "border-[#3d2310] text-[#3d2310]"
-              : "border-transparent text-[#7c614c] hover:text-[#3d2310]"
-          }`;
-          const hex = tab.querySelector("[data-room-hex]");
-          if (hex) {
-            hex.className = `hex-badge tabular-nums inline-flex h-6 w-7 items-center justify-center text-xs font-bold transition-colors ${
-              selected
-                ? "bg-[#f4b41a] text-[#3d2310]"
-                : "bg-[#f8efe0] text-[#7c614c]"
-            }`;
-          }
-        });
-
-        const panel = document.getElementById("room-detail-panel");
-        const img = document.getElementById("room-image");
-        const badge = document.getElementById("room-badge");
-        const headline = document.getElementById("room-headline");
-        const summary = document.getElementById("room-summary");
-        const list = document.getElementById("room-highlights");
-
-        if (panel) panel.setAttribute("aria-labelledby", `room-tab-${room.id}`);
-        if (img) {
-          img.setAttribute("src", room.image);
-          img.setAttribute("alt", room.imageAlt);
-        }
-        if (badge) badge.textContent = room.badge;
-        if (headline) headline.textContent = room.headline;
-        if (summary) summary.textContent = room.summary;
-        if (list) {
-          list.replaceChildren();
-          room.highlights.forEach((hl) => {
-            const li = document.createElement("li");
-            li.className = "py-2.5";
-            li.textContent = hl;
-            list.appendChild(li);
-          });
-        }
-        if (animate) triggerFlash(panel, "room-swap");
-
-        syncBookingState();
-      }
-
-      const roomTabs = Array.from(document.querySelectorAll("[data-room-tab]"));
-      roomTabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => {
-          activeRoomId = tab.getAttribute("data-room-tab") || ROOMS[0].id;
-          syncRoomUI(true);
-          trackEvent("select_room", { room: activeRoomId });
-        });
-        tab.addEventListener("keydown", (e) => {
-          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-            e.preventDefault();
-            const next = roomTabs[(idx + 1) % roomTabs.length];
-            next.focus();
-            next.click();
-          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-            e.preventDefault();
-            const prev = roomTabs[(idx - 1 + roomTabs.length) % roomTabs.length];
-            prev.focus();
-            prev.click();
-          }
-        });
-      });
 
       document.querySelectorAll("[data-booking-room]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeRoomId = btn.getAttribute("data-booking-room") || ROOMS[0].id;
-          syncRoomUI(true);
+          syncBookingState();
           trackEvent("select_room", { room: activeRoomId, source: "booking_bar" });
         });
       });
@@ -944,32 +852,28 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         link.addEventListener("click", () => setMenuState(false));
       });
 
-      const stickyWrapper = document.getElementById("sticky-mobile-wrapper");
-      const stickyInner = document.getElementById("sticky-mobile-inner");
-      function syncStickyMobileBar() {
-        const show = window.scrollY > 360;
-        if (stickyWrapper) {
-          stickyWrapper.classList.toggle("opacity-0", !show);
-          stickyWrapper.classList.toggle("translate-y-full", !show);
-          stickyWrapper.classList.toggle("opacity-100", show);
-          stickyWrapper.classList.toggle("translate-y-0", show);
-        }
-        if (stickyInner) {
-          stickyInner.classList.toggle("pointer-events-none", !show);
-          stickyInner.classList.toggle("pointer-events-auto", show);
+      const thumbWa = document.getElementById("mobile-thumb-wa");
+      function syncThumbWa() {
+        const show = window.scrollY > 420;
+        if (thumbWa) {
+          thumbWa.classList.toggle("opacity-0", !show);
+          thumbWa.classList.toggle("translate-y-4", !show);
+          thumbWa.classList.toggle("pointer-events-none", !show);
+          thumbWa.classList.toggle("opacity-100", show);
+          thumbWa.classList.toggle("translate-y-0", show);
+          thumbWa.classList.toggle("pointer-events-auto", show);
         }
       }
-      window.addEventListener("scroll", syncStickyMobileBar, { passive: true });
-      syncStickyMobileBar();
+      window.addEventListener("scroll", syncThumbWa, { passive: true });
+      syncThumbWa();
 
       [
         ["#hero-wa-cta", "hero"],
         ["#booking-bar-wa", "booking_bar"],
         ["[data-wa-nav]", "navbar"],
         ["#mobile-drawer-wa", "mobile_drawer"],
-        ["#room-wa-cta", "room_showcase"],
+        ["#mobile-thumb-wa", "thumb_pill"],
         ["#location-wa-cta", "location"],
-        ["#sticky-wa-cta", "sticky_mobile"],
       ].forEach(([selector, placement]) => {
         const el = document.querySelector(selector);
         if (el) {

@@ -13,8 +13,8 @@ export interface RoomType {
 }
 
 export const HOTEL_INFO = {
-  name: "BeeZie Hotel Palembang",
-  shortName: "BeeZie Hotel",
+  name: "Beezie Hotels Palembang",
+  shortName: "Beezie Hotels",
   tagline: "Stay Fun. Stay Easy. Stay Beezie",
   address: "Jl. Pangeran SW Subekti No. 440, 26 Ilir, Kec. Bukit Kecil, Kota Palembang 30135",
   landmark: "Dekat Palembang Indah Mall (PIM) & Kambang Iwak",
@@ -29,19 +29,19 @@ export const HOTEL_INFO = {
 
 export const DIRECT_BENEFITS = [
   {
-    title: "Tarif Lebih Ramah dari Aplikasi",
+    title: "Harga Tanpa Potongan Aplikasi",
     description:
-      "Pesan langsung ke tim hotel tanpa potongan komisi aplikasi, sehingga tarif kamar lebih bersahabat.",
+      "Pesan ke resepsionis hotel tanpa perantara aplikasi, jadi harga kamar dan promo langsung jelas dari awal.",
   },
   {
     title: "Gampang Atur Kamar Bersebelahan",
     description:
-      "Untuk rombongan keluarga besar, lebih mudah minta kamar bersebelahan atau ajukan late check-out.",
+      "Untuk rombongan keluarga atau tim kerja, lebih mudah minta kamar bersebelahan atau ajukan late check-out.",
   },
   {
-    title: "Tanya Foto & Detail Sebelum Transfer",
+    title: "Bisa Minta Foto Terbaru Sebelum Transfer",
     description:
-      "Bisa minta foto kamar terbaru, cek ukuran kasur, dan jam sarapan langsung ke resepsionis 24 jam.",
+      "Cek kondisi kamar terbaru, ukuran kasur, dan jam sarapan ke resepsionis 24 jam sebelum bayar.",
   },
 ];
 
@@ -49,8 +49,8 @@ export const ROOMS: RoomType[] = [
   {
     id: "family",
     label: "Family Double",
-    shortMeta: "King + Bunk Bed & Perosotan · 3–4 Orang",
-    badge: "Favorit Staycation Keluarga",
+    shortMeta: "1 King + Bunk Bed & Perosotan · 3–4 Tamu · Sarapan & Wi-Fi",
+    badge: "Untuk Keluarga + Anak",
     headline: "Kamar Keluarga dengan Bunk Bed & Perosotan Anak",
     summary:
       "Satu kamar untuk orang tua dan anak tanpa perlu sewa kamar terpisah. Tersedia kasur King serta tempat tidur tingkat kayu lengkap dengan perosotan dan beanbag.",
@@ -65,8 +65,8 @@ export const ROOMS: RoomType[] = [
   {
     id: "loft",
     label: "Loft Double (35 m²)",
-    shortMeta: "Mezzanine 2 Tingkat · Ruang Tamu Terpisah",
-    badge: "Konsep Mezzanine · 35 m²",
+    shortMeta: "2 Lantai Mezzanine · 35 m² · Sofa & Meja Kerja",
+    badge: "Ruang Lega · 35 m²",
     headline: "Ruang Dua Tingkat dengan Area Santai & Kerja",
     summary:
       "Luas kamar 35 m² dengan dua lantai terpisah antara area tidur dan ruang duduk, pas untuk keluarga kecil atau tamu yang membawa pekerjaan.",
@@ -81,11 +81,11 @@ export const ROOMS: RoomType[] = [
   {
     id: "deluxe",
     label: "Deluxe Double",
-    shortMeta: "King Bed · Interior Kayu Hangat",
-    badge: "Pasangan & Perjalanan Kerja",
-    headline: "Kamar King Compact yang Bersih & Tenang",
+    shortMeta: "1 King Bed · Ukuran Ringkas · Meja Kerja & Sarapan",
+    badge: "Pasangan & Tamu Dinas",
+    headline: "Kamar King yang Rapi & Tenang",
     summary:
-      "Pilihan praktis di pusat kota Palembang untuk pasangan atau tamu dinas yang mengutamakan kasur nyaman, pencahayaan hangat, dan akses cepat ke PIM.",
+      "Kamar King ringkas yang rapi, bersih, dan tenang di pusat kota Palembang, dilengkapi meja kerja dengan akses cepat ke PIM.",
     image: "/images/05-master-bedroom.webp",
     imageAlt: "Kamar Deluxe Double BeeZie Hotel Palembang dengan panel kayu hangat",
     highlights: [
@@ -97,9 +97,9 @@ export const ROOMS: RoomType[] = [
   {
     id: "twin",
     label: "Twin Plus",
-    shortMeta: "2 Single Bed · Rekan Kerja & Keluarga",
-    badge: "2 Tempat Tidur Terpisah",
-    headline: "Nyaman untuk Rekan Perjalanan atau Anak Remaja",
+    shortMeta: "2 Single Bed · Meja Kerja · Shower Terpisah",
+    badge: "Rekan Kerja / Anak",
+    headline: "Dua Kasur Single untuk Rekan Kerja atau Anak",
     summary:
       "Dua kasur single terpisah dengan meja kerja, Wi-Fi kencang, dan kamar mandi shower terpisah untuk tim kantor maupun keluarga.",
     image: "/images/08-twin-room.webp",
@@ -114,41 +114,41 @@ export const ROOMS: RoomType[] = [
 
 export const FACILITIES = [
   {
-    title: "Lobi & Kafe Industrial-Warm",
+    title: "Lobi & Kafe di Lantai Dasar",
     description:
-      "Ruang tunggu dan kafe berplafon tinggi untuk ngopi santai atau menunggu jadwal check-in tanpa harus keluar gedung.",
+      "Tempat duduk santai untuk ngopi atau menunggu jadwal check-in tanpa harus keluar hotel.",
     image: "/images/06-lobby-cafe.webp",
-    imageAlt: "Area lobi dan kafe BeeZie Hotel Palembang",
+    imageAlt: "Area lobi dan kafe Beezie Hotels Palembang",
   },
   {
-    title: "Area Sarapan & Resto Keluarga",
+    title: "Area Sarapan & Resto",
     description:
-      "Menyajikan pilihan sarapan prasmanan halal dalam suasana terang dan nyaman untuk anak maupun orang tua.",
+      "Area makan terang untuk menikmati sarapan pagi bersama keluarga sebelum beraktivitas di Palembang.",
     image: "/images/07-dining-area.webp",
-    imageAlt: "Area sarapan dan restoran keluarga BeeZie Hotel Palembang",
+    imageAlt: "Area sarapan dan restoran Beezie Hotels Palembang",
   },
 ];
 
 export const FAQS = [
   {
-    question: "Apakah pesan langsung lewat WhatsApp lebih hemat daripada aplikasi?",
+    question: "Apakah nomor WhatsApp di website ini pasti dibalas?",
     answer:
-      "Ya, dengan memesan langsung ke resepsionis, Anda terhindar dari biaya tambahan/komisi aplikasi pihak ketiga serta lebih mudah menanyakan promo direct booking atau ketersediaan late check-out.",
+      "Ya. Website ini hanya memakai 1 nomor resmi resepsionis 24 jam (+62 812-1818-2033) supaya pertanyaan ketersediaan kamar langsung ditangani tanpa nyasar.",
   },
   {
-    question: "Pukul berapa waktu check-in dan apakah ada resepsionis 24 jam?",
+    question: "Bagaimana akses parkir mobil di hotel?",
     answer:
-      "Waktu check-in standar mulai pukul 14.00 WIB dengan layanan resepsionis 24 jam untuk membantu kedatangan malam maupun penitipan barang.",
+      "Tersedia area parkir tamu di lingkungan hotel. Karena berlokasi di pusat kota dengan lahan terbatas, staf resepsionis 24 jam siap membantu pengaturan parkir saat Anda tiba.",
   },
   {
-    question: "Apakah kamar Family & Loft cocok untuk menginap bersama anak kecil?",
+    question: "Kapan jam check-in dan apakah harus langsung DP saat tanya?",
     answer:
-      "Sangat cocok. Kamar Family memiliki tempat tidur tingkat dengan perosotan kayu, dan tersedia fasilitas kolam renang outdoor yang ramah anak.",
+      "Check-in mulai pukul 14.00 WIB. Bertanya tanggal kosong, tarif, maupun foto kamar terbaru via WhatsApp tidak memerlukan DP.",
   },
   {
-    question: "Di mana lokasi persisnya dan apakah tersedia area parkir?",
+    question: "Kamar mana yang paling lega jika butuh ruang sholat atau kerja?",
     answer:
-      "Hotel berlokasi di Jl. Pangeran SW Subekti No. 440, 26 Ilir (dekat Palembang Indah Mall dan Kambang Iwak) serta menyediakan area parkir tamu.",
+      "Untuk ruang gerak lebih luas, pilih Loft Double (35 m²) yang memiliki area duduk terpisah di lantai bawah, sedangkan Deluxe Double lebih ringkas untuk istirahat praktis.",
   },
 ];
 
