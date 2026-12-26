@@ -124,23 +124,24 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       <section class="relative overflow-hidden bg-gradient-to-b from-[#fffbf2] via-[#fffbf2] to-[#f8efe0] py-8 sm:py-12 lg:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <!-- Left: Warm Family Hospitality Copy -->
+            <!-- Left: Clean, Low-Cognitive-Load Family Hospitality Copy -->
             <div class="hero-glide lg:col-span-6">
-              <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-[#fef3c7] px-3.5 py-1 text-xs font-bold tracking-[0.04em] text-[#78350f]">
-                <span>26 Ilir · 5 Menit dari Palembang Indah Mall</span>
+              <p class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#b47d00]">
+                26 Ilir · 5 Menit dari Palembang Indah Mall
               </p>
 
-              <h1 class="text-[2.1rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#3d2310] sm:text-5xl lg:text-[3.1rem]">
-                Anak <span class="honey-underline">Betah Main di Kamar</span>, Orang Tua Santai di Pusat Kota.
+              <h1 class="text-[2.1rem] font-bold leading-[1.14] tracking-[-0.02em] text-[#3d2310] sm:text-5xl lg:text-[3.2rem]">
+                Anak Betah di Kamar,
+                <span class="block">Orang Tua Santai di Pusat Kota.</span>
               </h1>
 
-              <p class="mt-4 max-w-[50ch] text-base leading-[1.65] text-[#543b28] sm:text-lg">
-                Tidur bareng tanpa perlu pesan dua kamar. Tersedia tipe{" "}
-                <strong class="font-semibold text-[#3d2310]">Family dengan bunk bed &amp; perosotan kayu</strong>,
-                plus kafe nyaman buat ngopi—tanya tanggal kosong langsung via WhatsApp.
+              <p class="mt-4 max-w-[46ch] text-base leading-[1.6] text-[#543b28] sm:text-lg">
+                Tidur bareng tanpa pesan dua kamar. Ada{" "}
+                <strong class="font-semibold text-[#3d2310]">kamar Family berperosotan kayu</strong>{" "}
+                dan kafe santai di lantai dasar.
               </p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-4">
+              <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a
                   id="hero-wa-cta"
                   href={defaultWaUrl}
@@ -166,31 +167,27 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
               </div>
 
               <p class="mt-3.5 text-xs leading-[1.5] text-[#7c614c]">
-                Bisa minta foto kamar terbaru &amp; request late check-out · Tanpa DP saat bertanya
+                Tanpa DP saat bertanya · Bisa request late check-out
               </p>
             </div>
 
-            <!-- Right: Dual-Story Photography + Hexagonal & Timber Slat Signature -->
+            <!-- Right: 1 Clean Unobscured Hero Photo + Subtle Offset Backdrop & Single Hex Accent -->
             <div class="relative lg:col-span-6">
-              <!-- Subtle Timber Slat Panel (Echoing Headboard & Cafe Wood Slats) -->
               <div
-                class="timber-slat pointer-events-none absolute -top-5 -right-4 hidden h-44 w-44 rounded-3xl sm:block"
+                class="pointer-events-none absolute -right-3 -bottom-3 hidden h-full w-full rounded-3xl bg-[#f3e6cf]/80 sm:block"
                 aria-hidden="true"
               ></div>
 
-              <!-- Subtle Hexagonal Honeycomb Accent (Echoing BeeZie Mirrors & Hive) -->
               <svg
-                class="pointer-events-none absolute -top-7 right-8 z-0 hidden h-28 w-28 sm:block"
-                viewBox="0 0 120 120"
+                class="pointer-events-none absolute -top-5 -right-5 z-0 hidden h-20 w-20 sm:block"
+                viewBox="0 0 100 100"
                 fill="none"
                 aria-hidden="true"
               >
-                <polygon points="35,12 65,12 80,38 65,64 35,64 20,38" stroke="#3d2310" stroke-opacity="0.14" stroke-width="1.5" />
-                <polygon points="65,38 95,38 110,64 95,90 65,90 50,64" fill="#f4b41a" fill-opacity="0.18" stroke="#3d2310" stroke-opacity="0.12" stroke-width="1.5" />
-                <polygon points="35,64 65,64 80,90 65,116 35,116 20,90" stroke="#3d2310" stroke-opacity="0.1" stroke-width="1.5" />
+                <polygon points="30,10 70,10 90,50 70,90 30,90 10,50" stroke="#3d2310" stroke-opacity="0.14" stroke-width="1.5" />
               </svg>
 
-              <div class="relative z-10 overflow-hidden rounded-3xl bg-[#f3e6cf] shadow-[0_24px_54px_-18px_rgba(61,35,16,0.2)]">
+              <div class="relative z-10 overflow-hidden rounded-3xl bg-[#f3e6cf] shadow-[0_22px_48px_-18px_rgba(61,35,16,0.18)]">
                 <img
                   src="/images/03-family-loft-slide.webp"
                   alt="Kamar Family BeeZie Hotel Palembang dengan kasur King, bunk bed, dan perosotan kayu anak"
@@ -201,26 +198,6 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   class="aspect-[4/3] w-full object-cover object-center"
                 />
               </div>
-
-              <!-- Overlapping Cafe Story Inset (Breaks Single-Photo Template Look) -->
-              <a
-                href="#fasilitas"
-                class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 z-20 rounded-2xl border-4 border-[#fffbf2] bg-white p-2.5 pr-4 shadow-[0_14px_34px_-12px_rgba(61,35,16,0.22)] hover:-translate-y-0.5 transition-transform"
-              >
-                <img
-                  src="/images/06-lobby-cafe.webp"
-                  alt="Kafe & lobi BeeZie Hotel"
-                  width="160"
-                  height="120"
-                  loading="eager"
-                  decoding="async"
-                  class="h-14 w-18 rounded-xl object-cover"
-                />
-                <div class="leading-tight">
-                  <span class="block text-xs font-bold text-[#3d2310]">Kafe &amp; Sarapan</span>
-                  <span class="mt-0.5 block text-xs text-[#7c614c]">Di lantai dasar hotel</span>
-                </div>
-              </a>
             </div>
           </div>
         </div>

@@ -84,26 +84,7 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature BeeZie Textures: Vertical Timber Slat & Honeycomb Hex */
-.timber-slat {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(61, 35, 16, 0.05) 0 1px,
-    transparent 1px 14px
-  );
-}
-
-.honey-underline {
-  background: linear-gradient(
-    180deg,
-    transparent 62%,
-    rgba(244, 180, 26, 0.42) 62%,
-    rgba(244, 180, 26, 0.42) 92%,
-    transparent 92%
-  );
-  padding-inline: 0.1em;
-}
-
+/* Signature BeeZie Hexagonal Badge (Echoing Room Mirrors & Hive) */
 .hex-badge {
   clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
 }
