@@ -442,38 +442,82 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
 
                 <div class="mt-6 grid gap-4 sm:grid-cols-2">
                   <div class="sm:col-span-2">
-                    <label for="booking-room-select" class="block text-xs font-bold text-[#543b28]">
+                    <span class="block text-xs font-bold text-[#543b28]">
                       Tipe Kamar
-                    </label>
-                    <select
-                      id="booking-room-select"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-bold text-[#3d2310] sm:text-sm"
-                    >
-                      {ROOMS.map((room) => (
-                        <option value={room.id}>{room.label}</option>
-                      ))}
-                    </select>
+                    </span>
+                    <div class="mt-2 grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Pilih tipe kamar">
+                      {ROOMS.map((room, idx) => {
+                        const selected = idx === 0;
+                        return (
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={selected ? "true" : "false"}
+                            data-booking-room={room.id}
+                            class={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+                              selected
+                                ? "border-[#3d2310] bg-[#fef3c7]/65 text-[#3d2310] shadow-xs"
+                                : "border-[#3d2310]/15 bg-[#fffbf2] text-[#543b28] hover:border-[#3d2310]/35 hover:bg-[#f8efe0]/70"
+                            }`}
+                          >
+                            <span
+                              data-booking-hex={room.id}
+                              class={`hex-badge tabular-nums inline-flex h-5 w-6 shrink-0 items-center justify-center text-[11px] font-bold ${
+                                selected ? "bg-[#f4b41a] text-[#3d2310]" : "bg-[#f8efe0] text-[#7c614c]"
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span class="truncate">{room.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div>
                     <label for="booking-checkin" class="block text-xs font-bold text-[#543b28]">
                       Tanggal Check-in
                     </label>
-                    <input
-                      id="booking-checkin"
-                      type="date"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-semibold text-[#3d2310] sm:text-sm"
-                    />
+                    <div
+                      data-date-trigger="booking-checkin"
+                      class="relative mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
+                    >
+                      <span id="booking-checkin-display" class="tabular-nums">Sab, 26 Des 2026</span>
+                      <svg class="h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <input
+                        id="booking-checkin"
+                        type="date"
+                        class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
+                      />
+                    </div>
                   </div>
                   <div>
                     <label for="booking-checkout" class="block text-xs font-bold text-[#543b28]">
                       Tanggal Check-out
                     </label>
-                    <input
-                      id="booking-checkout"
-                      type="date"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-semibold text-[#3d2310] sm:text-sm"
-                    />
+                    <div
+                      data-date-trigger="booking-checkout"
+                      class="relative mt-1.5 flex items-center justify-between rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310] hover:border-[#3d2310]/35 transition-colors"
+                    >
+                      <span id="booking-checkout-display" class="tabular-nums">Min, 27 Des 2026</span>
+                      <svg class="h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <input
+                        id="booking-checkout"
+                        type="date"
+                        class="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base sm:text-sm"
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -672,7 +716,8 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
 
       const checkinInput = document.getElementById("booking-checkin");
       const checkoutInput = document.getElementById("booking-checkout");
-      const roomSelect = document.getElementById("booking-room-select");
+      const checkinDisplay = document.getElementById("booking-checkin-display");
+      const checkoutDisplay = document.getElementById("booking-checkout-display");
 
       function formatLocalIsoDate(d) {
         const y = d.getFullYear();
@@ -705,11 +750,13 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         }
       }
 
-      function formatIndoDate(isoStr) {
+      function formatIndoDate(isoStr, withDay = false) {
         if (!isoStr) return "";
         const d = new Date(isoStr + "T00:00:00");
         if (Number.isNaN(d.getTime())) return isoStr;
-        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+        return withDay
+          ? d.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+          : d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
       }
 
       function buildBookingMessage() {
@@ -733,8 +780,27 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         const url = `https://wa.me/${HOTEL_INFO.waNumber}?text=${encodeURIComponent(msg)}`;
         const room = ROOMS.find((r) => r.id === activeRoomId) || ROOMS[0];
 
-        if (roomSelect && roomSelect.value !== activeRoomId) {
-          roomSelect.value = activeRoomId;
+        document.querySelectorAll("[data-booking-room]").forEach((btn) => {
+          const selected = btn.getAttribute("data-booking-room") === activeRoomId;
+          btn.setAttribute("aria-checked", String(selected));
+          btn.className = `flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+            selected
+              ? "border-[#3d2310] bg-[#fef3c7]/65 text-[#3d2310] shadow-xs"
+              : "border-[#3d2310]/15 bg-[#fffbf2] text-[#543b28] hover:border-[#3d2310]/35 hover:bg-[#f8efe0]/70"
+          }`;
+          const hex = btn.querySelector("[data-booking-hex]");
+          if (hex) {
+            hex.className = `hex-badge tabular-nums inline-flex h-5 w-6 shrink-0 items-center justify-center text-[11px] font-bold ${
+              selected ? "bg-[#f4b41a] text-[#3d2310]" : "bg-[#f8efe0] text-[#7c614c]"
+            }`;
+          }
+        });
+
+        if (checkinDisplay && checkinInput && checkinInput.value) {
+          checkinDisplay.textContent = formatIndoDate(checkinInput.value, true);
+        }
+        if (checkoutDisplay && checkoutInput && checkoutInput.value) {
+          checkoutDisplay.textContent = formatIndoDate(checkoutInput.value, true);
         }
 
         const adultsEl = document.getElementById("guest-adults-val");
@@ -825,13 +891,23 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         });
       });
 
-      if (roomSelect) {
-        roomSelect.addEventListener("change", () => {
-          activeRoomId = roomSelect.value || ROOMS[0].id;
+      document.querySelectorAll("[data-booking-room]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeRoomId = btn.getAttribute("data-booking-room") || ROOMS[0].id;
           syncRoomUI(true);
           trackEvent("select_room", { room: activeRoomId, source: "booking_bar" });
         });
-      }
+      });
+
+      document.querySelectorAll("[data-date-trigger]").forEach((box) => {
+        box.addEventListener("click", () => {
+          const targetId = box.getAttribute("data-date-trigger");
+          const input = targetId ? document.getElementById(targetId) : null;
+          if (input && typeof input.showPicker === "function") {
+            try { input.showPicker(); } catch {}
+          }
+        });
+      });
 
       if (checkinInput) {
         checkinInput.addEventListener("change", () => {
