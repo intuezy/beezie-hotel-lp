@@ -29,22 +29,19 @@ export const HOTEL_INFO = {
 
 export const DIRECT_BENEFITS = [
   {
-    number: "01",
-    title: "Tarif Lebih Hemat dari Aplikasi",
+    title: "Tarif Lebih Ramah dari Aplikasi",
     description:
-      "Tanpa biaya perantara aplikasi, Anda bisa menanyakan tarif kamar langsung yang lebih bersahabat ke resepsionis.",
+      "Pesan langsung ke tim hotel tanpa potongan komisi aplikasi, sehingga tarif kamar lebih bersahabat.",
   },
   {
-    number: "02",
-    title: "Prioritas Request Kamar & Late Check-out",
+    title: "Gampang Atur Kamar Bersebelahan",
     description:
-      "Mudah atur kamar bersebelahan untuk rombongan keluarga atau ajukan late check-out sesuai ketersediaan hari menginap.",
+      "Untuk rombongan keluarga besar, lebih mudah minta kamar bersebelahan atau ajukan late check-out.",
   },
   {
-    number: "03",
-    title: "Kepastian Info Sebelum Transfer",
+    title: "Tanya Foto & Detail Sebelum Transfer",
     description:
-      "Cek langsung foto kamar asli, ukuran kasur, hingga jadwal sarapan bersama tim resepsionis 24 jam.",
+      "Bisa minta foto kamar terbaru, cek ukuran kasur, dan jam sarapan langsung ke resepsionis 24 jam.",
   },
 ];
 
