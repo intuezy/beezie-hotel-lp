@@ -10,8 +10,9 @@ import {
 } from "../data/beezie";
 
 const defaultRoom = ROOMS[0];
-const defaultWaMsg = `Halo Resepsionis ${HOTEL_INFO.name}, saya ingin menanyakan ketersediaan kamar ${defaultRoom.label} serta promo direct booking / late check-out.`;
+const defaultWaMsg = `Halo Resepsionis ${HOTEL_INFO.name}, saya mau cek ketersediaan kamar ${defaultRoom.label} untuk rencana menginap (2 dewasa & 1 anak). Apakah ada promo direct booking / late check-out?`;
 const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
+const siteUrl = "https://beezie-hotel-lp.vercel.app";
 ---
 
 <!doctype html>
@@ -19,20 +20,23 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/images/logo-beezie.png" />
     <title>BeeZie Hotel Palembang | Staycation Keluarga Pusat Kota &amp; Direct Booking</title>
     <meta
       name="description"
-      content="Micro boutique hotel di pusat Kota Palembang (26 Ilir, dekat PIM). Pilihan kamar Family dengan perosotan anak & Loft 35 m². Pesan langsung via WhatsApp lebih hemat dari aplikasi."
+      content="Micro boutique hotel di pusat Kota Palembang (26 Ilir, dekat PIM). Pilihan kamar Family dengan perosotan anak &amp; Loft 35 m². Pesan langsung via WhatsApp lebih hemat dari aplikasi."
     />
+    <meta property="og:url" content={siteUrl} />
     <meta property="og:title" content="BeeZie Hotel Palembang | Staycation Keluarga &amp; Direct Booking" />
     <meta
       property="og:description"
-      content="Kamar Family & Loft modern dekat Palembang Indah Mall. Pesan langsung ke resepsionis untuk tarif lebih hemat dan request late check-out."
+      content="Kamar Family &amp; Loft modern dekat Palembang Indah Mall. Pesan langsung ke resepsionis untuk tarif lebih hemat dan request late check-out."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:image" content="/images/02-exterior-day.webp" />
+    <meta property="og:image" content={`${siteUrl}/images/02-exterior-day.webp`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${siteUrl}/images/02-exterior-day.webp`} />
   </head>
 
   <body class="min-h-full flex flex-col bg-[#fffdf8] text-[#4a3728]">
@@ -49,7 +53,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
           />
           <div class="leading-none">
             <span class="block text-sm font-extrabold tracking-[0.06em] uppercase text-[#3d1f05]">
-              BeeZie Hotels
+              {HOTEL_INFO.shortName}
             </span>
             <span class="mt-0.5 block text-[11px] font-medium tracking-[0.08em] uppercase text-[#786250]">
               Palembang
@@ -118,7 +122,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
     <main class="flex-1 pb-20 md:pb-0">
       <!-- Photography-Led Boutique Hero + Floating Direct Booking Bar -->
       <section class="relative">
-        <div class="relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] w-full overflow-hidden">
+        <div class="relative min-h-[420px] sm:min-h-[530px] lg:min-h-[590px] w-full overflow-hidden">
           <img
             src="/images/02-exterior-day.webp"
             alt="Tampak luar BeeZie Hotel Palembang di 26 Ilir"
@@ -130,11 +134,11 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
           />
           <!-- Left Espresso Scrim for Crisp Headline Readability -->
           <div
-            class="absolute inset-0 bg-gradient-to-r from-[#241203]/92 via-[#241203]/72 to-[#241203]/42 sm:to-[#241203]/22"
+            class="absolute inset-0 bg-gradient-to-r from-[#241203]/92 via-[#241203]/78 to-[#241203]/60 sm:to-[#241203]/22"
             aria-hidden="true"
           ></div>
 
-          <div class="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-28 sm:px-6 sm:pt-16 md:pt-20 md:pb-36">
+          <div class="relative z-10 mx-auto max-w-6xl px-4 pt-9 pb-24 sm:px-6 sm:pt-16 md:pt-20 md:pb-36">
             <div class="hero-glide max-w-[38rem] text-white">
               <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#fde68a]">
                 <span>26 Ilir · Dekat Palembang Indah Mall</span>
@@ -160,7 +164,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
                   <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                   </svg>
-                  <span id="hero-wa-label">Cek Ketersediaan via WA</span>
+                  <span>Cek Ketersediaan via WA</span>
                 </a>
                 <a
                   href="#kamar"
@@ -288,7 +292,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
               Kenapa Lebih Menguntungkan Pesan Langsung ke Hotel?
             </h2>
             <p class="mt-3 text-base leading-[1.6] text-[#786250]">
-              Tamu yang sudah mengenal BeeZie tidak perlu membayar lebih mahal lewat perantara aplikasi.
+              Lebih praktis untuk tamu baru maupun tamu langganan tanpa biaya tambahan dari pihak ketiga.
             </p>
           </div>
 
@@ -334,8 +338,10 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
               const selected = idx === 0;
               return (
                 <button
+                  id={`room-tab-${room.id}`}
                   type="button"
                   role="tab"
+                  aria-controls="room-detail-panel"
                   data-room-tab={room.id}
                   aria-selected={selected ? "true" : "false"}
                   class={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
@@ -364,6 +370,8 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
           <!-- Active Room Panel -->
           <div
             id="room-detail-panel"
+            role="tabpanel"
+            aria-labelledby={`room-tab-${defaultRoom.id}`}
             data-reveal="up"
             style="transition-delay: 220ms;"
             class="overflow-hidden rounded-2xl border border-[#3d1f05]/12 bg-white shadow-[0_16px_40px_-16px_rgba(61,31,5,0.12)] lg:col-span-8"
@@ -442,7 +450,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
               Area Kafe, Sarapan &amp; Fasilitas Keluarga
             </h2>
             <p class="mt-3 text-base leading-[1.6] text-[#786250]">
-              Dirancang nyaman untuk keluarga yang ingin bersantai tanpa harus repot keluar area hotel.
+              Kafe dan area sarapan yang tenang agar keluarga bisa bersantai tanpa harus keluar hotel.
             </p>
           </div>
 
@@ -492,13 +500,13 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
         <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
           <!-- Left: Real Night Exterior + Address + Maps CTA -->
           <div data-reveal="left" class="overflow-hidden rounded-2xl border border-[#3d1f05]/12 bg-white shadow-[0_14px_34px_-14px_rgba(61,31,5,0.1)] lg:col-span-5">
-            <div class="aspect-[4/3] w-full overflow-hidden">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#fbf6eb]">
               <img
                 src="/images/01-exterior-night.webp"
                 alt="Tampilan malam BeeZie Hotel Palembang"
                 width="1200"
                 height="900"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 class="h-full w-full object-cover object-center"
               />
@@ -644,10 +652,30 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
       const checkoutInput = document.getElementById("booking-checkout");
       const roomSelect = document.getElementById("booking-room-select");
 
-      // Set dynamic minimum date (today)
-      const todayIso = new Date().toISOString().split("T")[0];
-      if (checkinInput) checkinInput.setAttribute("min", todayIso);
-      if (checkoutInput) checkoutInput.setAttribute("min", todayIso);
+      function formatLocalIsoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function addLocalDays(isoStr, days) {
+        const d = new Date(isoStr + "T00:00:00");
+        d.setDate(d.getDate() + days);
+        return formatLocalIsoDate(d);
+      }
+
+      // Set dynamic local minimum and default dates (today & tomorrow in WIB/local)
+      const todayIso = formatLocalIsoDate(new Date());
+      const tomorrowIso = addLocalDays(todayIso, 1);
+      if (checkinInput) {
+        checkinInput.setAttribute("min", todayIso);
+        checkinInput.value = todayIso;
+      }
+      if (checkoutInput) {
+        checkoutInput.setAttribute("min", tomorrowIso);
+        checkoutInput.value = tomorrowIso;
+      }
 
       function trackEvent(name, detail) {
         if (typeof window !== "undefined") {
@@ -733,6 +761,7 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
         const summary = document.getElementById("room-summary");
         const list = document.getElementById("room-highlights");
 
+        if (panel) panel.setAttribute("aria-labelledby", `room-tab-${room.id}`);
         if (img) {
           img.setAttribute("src", room.image);
           img.setAttribute("alt", room.imageAlt);
@@ -741,23 +770,41 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
         if (headline) headline.textContent = room.headline;
         if (summary) summary.textContent = room.summary;
         if (list) {
-          list.innerHTML = room.highlights
-            .map(
-              (hl) =>
-                `<li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>${hl}</span></li>`
-            )
-            .join("");
+          list.replaceChildren();
+          room.highlights.forEach((hl) => {
+            const li = document.createElement("li");
+            li.className = "flex items-start gap-2.5";
+            li.innerHTML = `<svg class="mt-0.5 h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+            const span = document.createElement("span");
+            span.textContent = hl;
+            li.appendChild(span);
+            list.appendChild(li);
+          });
         }
         if (animate) triggerFlash(panel, "room-swap");
 
         syncBookingState(animate);
       }
 
-      document.querySelectorAll("[data-room-tab]").forEach((tab) => {
+      const roomTabs = Array.from(document.querySelectorAll("[data-room-tab]"));
+      roomTabs.forEach((tab, idx) => {
         tab.addEventListener("click", () => {
           activeRoomId = tab.getAttribute("data-room-tab") || ROOMS[0].id;
           syncRoomUI(true);
           trackEvent("select_room", { room: activeRoomId });
+        });
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = roomTabs[(idx + 1) % roomTabs.length];
+            next.focus();
+            next.click();
+          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const prev = roomTabs[(idx - 1 + roomTabs.length) % roomTabs.length];
+            prev.focus();
+            prev.click();
+          }
         });
       });
 
@@ -772,11 +819,10 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
       if (checkinInput) {
         checkinInput.addEventListener("change", () => {
           if (checkinInput.value && checkoutInput) {
-            checkoutInput.setAttribute("min", checkinInput.value);
+            const minCheckout = addLocalDays(checkinInput.value, 1);
+            checkoutInput.setAttribute("min", minCheckout);
             if (!checkoutInput.value || checkoutInput.value <= checkinInput.value) {
-              const nextDay = new Date(checkinInput.value + "T00:00:00");
-              nextDay.setDate(nextDay.getDate() + 1);
-              checkoutInput.value = nextDay.toISOString().split("T")[0];
+              checkoutInput.value = minCheckout;
             }
           }
           syncBookingState(true);
@@ -786,13 +832,13 @@ const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
       if (checkoutInput) {
         checkoutInput.addEventListener("change", () => {
           if (checkinInput && checkinInput.value && checkoutInput.value && checkoutInput.value <= checkinInput.value) {
-            const nextDay = new Date(checkinInput.value + "T00:00:00");
-            nextDay.setDate(nextDay.getDate() + 1);
-            checkoutInput.value = nextDay.toISOString().split("T")[0];
+            checkoutInput.value = addLocalDays(checkinInput.value, 1);
           }
           syncBookingState(true);
         });
       }
+
+      syncBookingState(false);
 
       document.querySelectorAll("[data-guest-step]").forEach((btn) => {
         btn.addEventListener("click", () => {

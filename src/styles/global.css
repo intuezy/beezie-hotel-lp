@@ -39,14 +39,8 @@
 :root {
   --bg-canvas: #fffdf8;
   --bg-warm-tint: #fbf6eb;
-  --bg-card: #ffffff;
-  --ink-espresso: #3d1f05;
   --ink-body: #4a3728;
-  --ink-muted: #786250;
-  --line-oak: rgba(61, 31, 5, 0.12);
   --brand-honey: #f5b800;
-  --brand-honey-hover: #e0a600;
-  --brand-amber-soft: #fef3c7;
 }
 
 @theme inline {

@@ -14,7 +14,7 @@ export interface RoomType {
 
 export const HOTEL_INFO = {
   name: "BeeZie Hotel Palembang",
-  shortName: "BeeZie Hotels",
+  shortName: "BeeZie Hotel",
   tagline: "Stay Fun. Stay Easy. Stay Beezie",
   address: "Jl. Pangeran SW Subekti No. 440, 26 Ilir, Kec. Bukit Kecil, Kota Palembang 30135",
   landmark: "Dekat Palembang Indah Mall (PIM) & Kambang Iwak",
@@ -32,19 +32,19 @@ export const DIRECT_BENEFITS = [
     number: "01",
     title: "Tarif Lebih Hemat dari Aplikasi",
     description:
-      "Tanpa potongan komisi OTA 15–20%, Anda bisa menanyakan tarif langsung yang lebih bersahabat langsung ke resepsionis.",
+      "Tanpa biaya perantara aplikasi, Anda bisa menanyakan tarif kamar langsung yang lebih bersahabat ke resepsionis.",
   },
   {
     number: "02",
     title: "Prioritas Request Kamar & Late Check-out",
     description:
-      "Mudah koordinasi kamar bersebelahan untuk keluarga atau pengajuan late check-out sesuai ketersediaan hari menginap.",
+      "Mudah atur kamar bersebelahan untuk rombongan keluarga atau ajukan late check-out sesuai ketersediaan hari menginap.",
   },
   {
     number: "03",
     title: "Kepastian Info Sebelum Transfer",
     description:
-      "Pastikan foto kamar asli, ukuran kasur, hingga jam sarapan langsung dengan tim resepsionis 24 jam.",
+      "Cek langsung foto kamar asli, ukuran kasur, hingga jadwal sarapan bersama tim resepsionis 24 jam.",
   },
 ];
 
@@ -56,7 +56,7 @@ export const ROOMS: RoomType[] = [
     badge: "Favorit Staycation Keluarga",
     headline: "Kamar Keluarga dengan Bunk Bed & Perosotan Anak",
     summary:
-      "Dirancang agar anak betah di dalam kamar tanpa perlu menyewa kamar terpisah. Memadukan kasur King untuk orang tua serta tempat tidur tingkat kayu dan beanbag untuk anak.",
+      "Satu kamar untuk orang tua dan anak tanpa perlu sewa kamar terpisah. Tersedia kasur King serta tempat tidur tingkat kayu lengkap dengan perosotan dan beanbag.",
     image: "/images/03-family-loft-slide.webp",
     imageAlt: "Kamar Family Double BeeZie Hotel Palembang dengan kasur King dan perosotan anak",
     highlights: [
@@ -72,7 +72,7 @@ export const ROOMS: RoomType[] = [
     badge: "Konsep Mezzanine · 35 m²",
     headline: "Ruang Dua Tingkat dengan Area Santai & Kerja",
     summary:
-      "Memberi ruang gerak ekstra seluas 35 m² untuk keluarga kecil atau tamu yang ingin area istirahat terpisah dari ruang duduk dan minibar.",
+      "Luas kamar 35 m² dengan dua lantai terpisah antara area tidur dan ruang duduk, pas untuk keluarga kecil atau tamu yang membawa pekerjaan.",
     image: "/images/04-loft-living.webp",
     imageAlt: "Ruang tamu mezzanine Loft Double BeeZie Hotel Palembang",
     highlights: [
@@ -104,9 +104,9 @@ export const ROOMS: RoomType[] = [
     badge: "2 Tempat Tidur Terpisah",
     headline: "Nyaman untuk Rekan Perjalanan atau Anak Remaja",
     summary:
-      "Menyediakan dua kasur terpisah dalam tata ruang modern yang rapi, lengkap dengan meja kerja dan akses mudah ke area sarapan pagi.",
-    image: "/images/05-master-bedroom.webp",
-    imageAlt: "Kamar Twin Plus BeeZie Hotel Palembang",
+      "Dua kasur single terpisah dengan meja kerja, Wi-Fi kencang, dan kamar mandi shower terpisah untuk tim kantor maupun keluarga.",
+    image: "/images/08-twin-room.webp",
+    imageAlt: "Kamar Twin Plus BeeZie Hotel Palembang dengan 2 kasur single",
     highlights: [
       "2 kasur single terpisah yang rapi untuk 2 tamu",
       "AC, TV, Wi-Fi kecepatan tinggi, dan ketel listrik",
