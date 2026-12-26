@@ -52,10 +52,10 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
             class="h-8 w-auto object-contain"
           />
           <div class="leading-none">
-            <span class="block text-sm font-extrabold tracking-[0.06em] uppercase text-[#3d2310]">
+            <span class="block text-sm font-bold tracking-[0.06em] uppercase text-[#3d2310]">
               {HOTEL_INFO.shortName}
             </span>
-            <span class="mt-0.5 block text-[11px] font-medium tracking-[0.08em] uppercase text-[#7c614c]">
+            <span class="mt-0.5 block text-xs font-medium tracking-[0.08em] uppercase text-[#7c614c]">
               Palembang
             </span>
           </div>
@@ -262,7 +262,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
             </h3>
             <p
               id="room-summary"
-              class="mt-3 text-base leading-[1.6] text-[#543b28]"
+              class="mt-3 max-w-[60ch] text-base leading-[1.6] text-[#543b28]"
             >
               {defaultRoom.summary}
             </p>
@@ -336,7 +336,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                 />
               </div>
               <h3 class="mt-4 text-lg font-bold text-[#3d2310]">{FACILITIES[1].title}</h3>
-              <p class="mt-1 text-sm leading-[1.6] text-[#543b28]">{FACILITIES[1].description}</p>
+              <p class="mt-1 max-w-[56ch] text-sm leading-[1.6] text-[#543b28]">{FACILITIES[1].description}</p>
             </div>
           </div>
 
@@ -369,7 +369,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
               <h2 class="mt-2 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d2310] sm:text-3xl">
                 Harga Lebih Ramah &amp; Lebih Fleksibel untuk Keluarga.
               </h2>
-              <p class="mt-3 text-sm leading-[1.65] text-[#543b28]">
+              <p class="mt-3 max-w-[56ch] text-sm leading-[1.65] text-[#543b28]">
                 Harga lebih ramah dari aplikasi karena langsung ke tim hotel—plus gampang atur kamar sebelahan untuk keluarga besar.
               </p>
 
@@ -400,7 +400,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     </label>
                     <select
                       id="booking-room-select"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-bold text-[#3d2310]"
+                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-bold text-[#3d2310] sm:text-sm"
                     >
                       {ROOMS.map((room) => (
                         <option value={room.id}>{room.label}</option>
@@ -415,7 +415,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     <input
                       id="booking-checkin"
                       type="date"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310]"
+                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-semibold text-[#3d2310] sm:text-sm"
                     />
                   </div>
                   <div>
@@ -425,7 +425,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     <input
                       id="booking-checkout"
                       type="date"
-                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-sm font-semibold text-[#3d2310]"
+                      class="mt-1.5 w-full rounded-xl border border-[#3d2310]/15 bg-[#fffbf2] px-3.5 py-2.5 text-base font-semibold text-[#3d2310] sm:text-sm"
                     />
                   </div>
 
@@ -583,7 +583,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
           <p class="font-bold">{HOTEL_INFO.name}</p>
-          <p class="text-xs text-[#7c614c]">{HOTEL_INFO.tagline} · {HOTEL_INFO.waDisplay}</p>
+          <p class="text-xs text-[#7c614c]">{HOTEL_INFO.tagline} · <bdi class="tabular-nums">{HOTEL_INFO.waDisplay}</bdi></p>
         </div>
         <div class="flex flex-wrap items-center gap-5 text-xs font-bold text-[#3d2310]">
           <a href={HOTEL_INFO.igUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#b47d00] hover:underline underline-offset-4">
