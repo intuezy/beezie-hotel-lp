@@ -49,7 +49,7 @@ export const ROOMS: RoomType[] = [
   {
     id: "family",
     label: "Family Double",
-    shortMeta: "1 King + Bunk Bed & Slide · 3–4 Guests · Breakfast & Wi-Fi",
+    shortMeta: "1 King + Bunk Bed & Slide · 3–4 Guests",
     badge: "Best for Families & Kids",
     headline: "Family Room with Bunk Bed & Wooden Slide",
     summary:
@@ -65,8 +65,8 @@ export const ROOMS: RoomType[] = [
   {
     id: "loft",
     label: "Loft Double (35 m²)",
-    shortMeta: "Two-Level Mezzanine · 35 m² · Sofa & Work Desk",
-    badge: "Extra Space · 35 m²",
+    shortMeta: "Two-Level Mezzanine · Sofa & Work Desk · 2–3 Guests",
+    badge: "Families & Remote Work",
     headline: "Two-Level Loft with Living & Work Area",
     summary:
       "A 35 m² two-story layout separating the upstairs bedroom from the downstairs lounge, built for small families or longer work stays.",
@@ -81,11 +81,11 @@ export const ROOMS: RoomType[] = [
   {
     id: "deluxe",
     label: "Deluxe Double",
-    shortMeta: "1 King Bed · Compact Layout · Work Desk & Breakfast",
+    shortMeta: "1 King Bed · Compact Layout · Work Desk",
     badge: "Couples & Business Trips",
     headline: "Clean, Quiet King Room",
     summary:
-      "A neat, compact King room in central Palembang with warm lighting, a work desk, and quick access to Palembang Indah Mall.",
+      "A neat, compact King room in central Palembang with warm wood panels, a work desk, and a separate shower bathroom.",
     image: "/images/05-master-bedroom.webp",
     imageAlt: "Deluxe Double room at Beezie Hotels Palembang with warm wood panels",
     highlights: [

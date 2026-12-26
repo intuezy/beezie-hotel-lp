@@ -111,59 +111,31 @@ a {
 
 @keyframes heroTextGlide {
   from {
-    opacity: 0.85;
-    transform: translate3d(0, 12px, 0);
+    opacity: 0.88;
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes roomSwap {
-  from {
-    opacity: 0.7;
-    transform: translate3d(0, 6px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes previewFlash {
-  0% {
-    background-color: #fef3c7;
-  }
-  100% {
-    background-color: #fbf6eb;
   }
 }
 
 .hero-glide {
-  animation: heroTextGlide 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.room-swap {
-  animation: roomSwap 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.preview-flash {
-  animation: previewFlash 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: heroTextGlide 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .js-motion [data-reveal] {
   opacity: 1;
-  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .js-motion [data-reveal="left"] {
-  transform: translate3d(-14px, 0, 0);
+  transform: translate3d(-10px, 0, 0);
 }
 
 .js-motion [data-reveal="up"] {
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 .js-motion [data-reveal].is-visible {
@@ -172,9 +144,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glide,
-  .room-swap,
-  .preview-flash {
+  .hero-glide {
     animation: none !important;
   }
 

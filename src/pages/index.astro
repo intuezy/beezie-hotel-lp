@@ -99,17 +99,17 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
 
       <!-- Mobile Drawer -->
       <div id="mobile-menu-drawer" class="hidden border-t border-[#26160b]/10 bg-[#f9f7f3] px-4 py-4 md:hidden">
-        <div class="flex flex-col gap-3 text-sm font-bold text-[#26160b]">
-          <a href="#kamar" class="mobile-nav-link py-1">Rooms</a>
-          <a href="#fasilitas" class="mobile-nav-link py-1">Facilities</a>
-          <a href="#booking" class="mobile-nav-link py-1">Reviews &amp; Availability</a>
-          <a href="#lokasi" class="mobile-nav-link py-1">Location &amp; FAQ</a>
+        <div class="flex flex-col gap-1 text-sm font-bold text-[#26160b]">
+          <a href="#kamar" class="mobile-nav-link flex min-h-[44px] items-center">Rooms</a>
+          <a href="#fasilitas" class="mobile-nav-link flex min-h-[44px] items-center">Facilities</a>
+          <a href="#booking" class="mobile-nav-link flex min-h-[44px] items-center">Reviews</a>
+          <a href="#lokasi" class="mobile-nav-link flex min-h-[44px] items-center">Location</a>
           <a
             id="mobile-drawer-wa"
             href={defaultWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="honey-btn mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#fcc00c] px-4 py-2.5 text-sm font-bold text-[#26160b]"
+            class="honey-btn mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#fcc00c] px-4 py-2.5 text-sm font-bold text-[#26160b]"
           >
             Check Dates via WA
           </a>
@@ -174,7 +174,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                 <svg class="h-3.5 w-3.5 shrink-0 text-[#fcc00c]" viewBox="0 0 24 24" fill="currentColor" stroke="#8c5c00" stroke-width="1.5" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
-                <span><strong class="font-bold text-[#26160b]">8.8–9.5/10</strong> on Tiket &amp; Agoda · No deposit to ask</span>
+                <span><strong class="font-bold text-[#26160b]">8.8–9.5/10</strong> on Tiket.com &amp; Agoda · No deposit to inquire</span>
               </p>
             </div>
           </div>
@@ -186,10 +186,10 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         <div data-reveal="up" class="border-b border-[#26160b]/10 pb-6">
           <div class="max-w-[54ch]">
             <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#26160b] sm:text-4xl">
-              Pick a Room That Fits Your Trip
+              Rooms for Families &amp; Business Stays
             </h2>
             <p class="mt-2.5 text-base leading-[1.6] text-[#736357]">
-              Real photos of our rooms. Choose the layout that suits your stay.
+              Four room types in central Palembang, each with complimentary breakfast and fast Wi-Fi.
             </p>
           </div>
         </div>
@@ -200,7 +200,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
               `Hi ${HOTEL_INFO.name} front desk, I'd like to check availability and direct rates for ${room.label}. Are there any direct booking promos?`
             );
             return (
-              <article data-reveal="up" style={`transition-delay: ${idx * 70}ms;`} class="flex flex-col">
+              <article data-reveal="up" style={`transition-delay: ${Math.min(idx * 50, 120)}ms;`} class="flex flex-col">
                 <div class="overflow-hidden rounded-2xl bg-[#f1ede5]">
                   <img
                     src={room.image}
@@ -209,7 +209,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     height="768"
                     loading="eager"
                     decoding="async"
-                    class="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                    class="aspect-[4/3] w-full object-cover object-center"
                   />
                 </div>
 
@@ -230,11 +230,11 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   {room.summary}
                 </p>
 
-                <p class="mt-2.5 text-xs font-semibold text-[#736357]">
+                <p class="mt-2.5 mb-4 text-xs font-semibold text-[#736357]">
                   {room.shortMeta}
                 </p>
 
-                <div class="mt-4 border-t border-[#26160b]/10 pt-1">
+                <div class="mt-auto border-t border-[#26160b]/10 pt-1">
                   <a
                     href={roomWaUrl}
                     target="_blank"
@@ -242,7 +242,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     data-track-event={`room_wa_${room.id}`}
                     class="group inline-flex min-h-[44px] items-center gap-1.5 py-2.5 text-sm font-bold text-[#26160b] hover:text-[#8c5c00] transition-colors"
                   >
-                    <span>Check {room.label} Rate</span>
+                    <span>Check {room.label} via WA</span>
                     <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M5 12h14" />
                       <path d="m12 5 7 7-7 7" />
@@ -264,7 +264,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                 What’s Included With Your Stay
               </h2>
               <p class="mt-2.5 text-base leading-[1.6] text-[#736357]">
-                Morning breakfast, ground-floor lobby coffee, and fast Wi-Fi for work or family downtime.
+                Shared spaces and daily essentials included with every booking.
               </p>
             </div>
             <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-[#26160b]">
@@ -279,7 +279,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
           </div>
 
           <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div data-reveal="up" style="transition-delay: 120ms;" class="lg:col-span-7">
+            <div data-reveal="up" style="transition-delay: 60ms;" class="lg:col-span-7">
               <div class="overflow-hidden rounded-2xl bg-[#e8e2d8]">
                 <img
                   src={FACILITIES[0].image}
@@ -288,14 +288,14 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                   height="768"
                   loading="eager"
                   decoding="async"
-                  class="aspect-[16/10] w-full object-cover object-center"
+                  class="aspect-[4/3] w-full object-cover object-center"
                 />
               </div>
               <h3 class="font-display mt-4 text-xl font-bold text-[#26160b]">{FACILITIES[0].title}</h3>
               <p class="mt-1 max-w-[52ch] text-sm leading-[1.6] text-[#4a382b]">{FACILITIES[0].description}</p>
             </div>
 
-            <div data-reveal="up" style="transition-delay: 240ms;" class="lg:col-span-5 lg:mt-14">
+            <div data-reveal="up" style="transition-delay: 120ms;" class="lg:col-span-5 lg:mt-12">
               <div class="overflow-hidden rounded-2xl bg-[#e8e2d8]">
                 <img
                   src={FACILITIES[1].image}
@@ -314,11 +314,11 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
 
           <div
             data-reveal="up"
-            style="transition-delay: 280ms;"
+            style="transition-delay: 120ms;"
             class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#26160b]/10 pt-5 text-sm text-[#4a382b]"
           >
             <div class="flex flex-wrap items-center gap-3">
-              <span>Rooftop pool and meeting/private rooms are also available.</span>
+              <span>Rooftop pool and private meeting room are also available.</span>
               <a
                 href={buildHotelWaUrl(`Hi ${HOTEL_INFO.name} front desk, could you share the rooftop pool hours and meeting room availability?`)}
                 target="_blank"
@@ -339,7 +339,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       <!-- Section 4: Asymmetric Split — Social Proof & Risk Reversal (5 cols) + WA Checker Form (7 cols) -->
       <section id="booking" class="border-b border-[#26160b]/10 bg-[#f9f7f3] py-14 md:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-          <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <!-- Left (5 cols): Verified Review Summary + 3 Risk Reversal Guarantees -->
             <div data-reveal="up" class="lg:col-span-5">
               <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#8c5c00]">
@@ -400,7 +400,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                             role="radio"
                             aria-checked={selected ? "true" : "false"}
                             data-booking-room={room.id}
-                            class={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
+                            class={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-colors ${
                               selected
                                 ? "border-[#26160b] bg-[#fef5d4]/65 text-[#26160b] shadow-xs"
                                 : "border-[#26160b]/15 bg-[#f9f7f3] text-[#4a382b] hover:border-[#26160b]/35 hover:bg-[#f1ede5]/70"
@@ -495,10 +495,10 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                     </svg>
-                    <span>Message Front Desk on WA</span>
+                    <span>Message Front Desk via WA</span>
                   </a>
                   <span class="text-xs text-[#736357]">
-                    No deposit required to inquire
+                    No deposit to inquire
                   </span>
                 </div>
               </div>
@@ -660,7 +660,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
       href={defaultWaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="honey-btn pointer-events-none fixed right-4 bottom-4 z-40 inline-flex min-h-[44px] translate-y-4 items-center gap-2 rounded-full bg-[#fcc00c] px-5 py-2.5 text-xs font-bold text-[#26160b] opacity-0 transition-all duration-200 md:hidden"
+      class="honey-btn pointer-events-none fixed right-4 bottom-4 z-40 inline-flex min-h-[44px] translate-y-4 items-center gap-2 rounded-full bg-[#fcc00c] px-5 py-2.5 text-xs font-bold text-[#26160b] opacity-0 transition-[opacity,transform] duration-250 md:hidden"
     >
       <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
@@ -742,7 +742,7 @@ const siteUrl = "https://beezie-hotel-lp.vercel.app";
         document.querySelectorAll("[data-booking-room]").forEach((btn) => {
           const selected = btn.getAttribute("data-booking-room") === activeRoomId;
           btn.setAttribute("aria-checked", String(selected));
-          btn.className = `flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-all ${
+          btn.className = `flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-bold transition-colors ${
             selected
               ? "border-[#26160b] bg-[#fef5d4]/65 text-[#26160b] shadow-xs"
               : "border-[#26160b]/15 bg-[#f9f7f3] text-[#4a382b] hover:border-[#26160b]/35 hover:bg-[#f1ede5]/70"
