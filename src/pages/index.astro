@@ -1,0 +1,898 @@
+---
+import "../styles/global.css";
+import {
+  HOTEL_INFO,
+  DIRECT_BENEFITS,
+  ROOMS,
+  FACILITIES,
+  FAQS,
+  buildHotelWaUrl,
+} from "../data/beezie";
+
+const defaultRoom = ROOMS[0];
+const defaultWaMsg = `Halo Resepsionis ${HOTEL_INFO.name}, saya ingin menanyakan ketersediaan kamar ${defaultRoom.label} serta promo direct booking / late check-out.`;
+const defaultWaUrl = buildHotelWaUrl(defaultWaMsg);
+---
+
+<!doctype html>
+<html lang="id" class="h-full antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeeZie Hotel Palembang | Staycation Keluarga Pusat Kota &amp; Direct Booking</title>
+    <meta
+      name="description"
+      content="Micro boutique hotel di pusat Kota Palembang (26 Ilir, dekat PIM). Pilihan kamar Family dengan perosotan anak & Loft 35 m². Pesan langsung via WhatsApp lebih hemat dari aplikasi."
+    />
+    <meta property="og:title" content="BeeZie Hotel Palembang | Staycation Keluarga &amp; Direct Booking" />
+    <meta
+      property="og:description"
+      content="Kamar Family & Loft modern dekat Palembang Indah Mall. Pesan langsung ke resepsionis untuk tarif lebih hemat dan request late check-out."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content="/images/02-exterior-day.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body class="min-h-full flex flex-col bg-[#fffdf8] text-[#4a3728]">
+    <!-- Sticky Header (Clean 1-Row Boutique Navigation) -->
+    <header class="sticky top-0 z-40 border-b border-[#3d1f05]/10 bg-[#fffdf8]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#" class="flex items-center gap-2.5" aria-label="Beranda BeeZie Hotel Palembang">
+          <img
+            src="/images/logo-beezie.png"
+            alt="BeeZie Hotel Palembang"
+            width="120"
+            height="120"
+            class="h-10 w-auto object-contain"
+          />
+          <div class="leading-none">
+            <span class="block text-sm font-extrabold tracking-[0.06em] uppercase text-[#3d1f05]">
+              BeeZie Hotels
+            </span>
+            <span class="mt-0.5 block text-[11px] font-medium tracking-[0.08em] uppercase text-[#786250]">
+              Palembang
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.08em] text-[#3d1f05]">
+          <a href="#kamar" class="hover:text-[#b47d00] transition-colors">Kamar</a>
+          <a href="#promo" class="hover:text-[#b47d00] transition-colors">Direct Promo</a>
+          <a href="#fasilitas" class="hover:text-[#b47d00] transition-colors">Fasilitas</a>
+          <a href="#lokasi" class="hover:text-[#b47d00] transition-colors">Lokasi</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            data-wa-nav
+            href={defaultWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="honey-btn hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#f5b800] px-5 py-2 text-xs font-extrabold uppercase tracking-[0.06em] text-[#3d1f05] hover:bg-[#e0a600]"
+          >
+            Chat WA
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#3d1f05]/15 bg-white text-[#3d1f05] md:hidden"
+          >
+            <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu-drawer" class="hidden border-t border-[#3d1f05]/10 bg-[#fffdf8] px-4 py-4 md:hidden">
+        <div class="flex flex-col gap-3 text-sm font-bold text-[#3d1f05]">
+          <a href="#kamar" class="mobile-nav-link py-1">Pilihan Kamar</a>
+          <a href="#promo" class="mobile-nav-link py-1">Keuntungan Direct Booking</a>
+          <a href="#fasilitas" class="mobile-nav-link py-1">Kafe &amp; Fasilitas</a>
+          <a href="#lokasi" class="mobile-nav-link py-1">Lokasi &amp; FAQ</a>
+          <a
+            id="mobile-drawer-wa"
+            href={defaultWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="honey-btn mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#f5b800] px-4 py-2.5 text-sm font-bold text-[#3d1f05]"
+          >
+            Cek Kamar via WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-20 md:pb-0">
+      <!-- Photography-Led Boutique Hero + Floating Direct Booking Bar -->
+      <section class="relative">
+        <div class="relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] w-full overflow-hidden">
+          <img
+            src="/images/02-exterior-day.webp"
+            alt="Tampak luar BeeZie Hotel Palembang di 26 Ilir"
+            width="1024"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <!-- Left Espresso Scrim for Crisp Headline Readability -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#241203]/92 via-[#241203]/72 to-[#241203]/42 sm:to-[#241203]/22"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-28 sm:px-6 sm:pt-16 md:pt-20 md:pb-36">
+            <div class="hero-glide max-w-[38rem] text-white">
+              <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#fde68a]">
+                <span>26 Ilir · Dekat Palembang Indah Mall</span>
+              </p>
+
+              <h1 class="text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.35rem]">
+                Staycation Keluarga di Pusat Kota Palembang.
+              </h1>
+
+              <p class="mt-4 max-w-[50ch] text-base leading-[1.6] text-white/90 sm:text-lg">
+                Pilih kamar <strong class="font-semibold text-white">Family</strong> dengan perosotan anak atau{" "}
+                <strong class="font-semibold text-white">Loft 35 m²</strong>. Pesan langsung ke resepsionis, lebih hemat tanpa potongan komisi aplikasi.
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  id="hero-wa-cta"
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="honey-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f5b800] px-7 py-3.5 text-sm font-extrabold text-[#3d1f05] hover:bg-[#e0a600]"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span id="hero-wa-label">Cek Ketersediaan via WA</span>
+                </a>
+                <a
+                  href="#kamar"
+                  class="inline-flex items-center gap-1.5 text-sm font-bold text-[#fde68a] hover:text-white transition-colors"
+                >
+                  Lihat foto kamar
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Direct Booking Bar (Adapted from Boutique Reference) -->
+        <div id="booking" class="relative z-20 bg-[#fbf6eb] pb-2">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="-mt-16 overflow-hidden rounded-2xl border border-[#3d1f05]/12 bg-white shadow-[0_18px_42px_-16px_rgba(61,31,5,0.22)] sm:-mt-20">
+            <!-- Direct Booking Incentive Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#3d1f05] px-5 py-2.5 text-xs font-medium text-[#fffdf8]">
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-[#f5b800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </svg>
+                <span>
+                  <strong class="font-bold text-[#f5b800]">Keuntungan Pesan Langsung:</strong>{" "}
+                  Tanpa komisi OTA &amp; prioritas request late check-out
+                </span>
+              </div>
+              <span class="hidden sm:inline text-white/75">Respon langsung resepsionis 24 jam</span>
+            </div>
+
+            <!-- Interactive Direct Booking Controls -->
+            <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-12 lg:items-end lg:gap-3">
+              <div class="lg:col-span-3">
+                <label for="booking-room-select" class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#786250]">
+                  Tipe Kamar
+                </label>
+                <select
+                  id="booking-room-select"
+                  class="mt-1.5 w-full rounded-xl border border-[#3d1f05]/15 bg-[#fffdf8] px-3 py-2.5 text-sm font-bold text-[#3d1f05]"
+                >
+                  {ROOMS.map((room) => (
+                    <option value={room.id}>{room.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 lg:col-span-4">
+                <div>
+                  <label for="booking-checkin" class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#786250]">
+                    Check-in
+                  </label>
+                  <input
+                    id="booking-checkin"
+                    type="date"
+                    class="mt-1.5 w-full rounded-xl border border-[#3d1f05]/15 bg-[#fffdf8] px-3 py-2.5 text-sm font-semibold text-[#3d1f05]"
+                  />
+                </div>
+                <div>
+                  <label for="booking-checkout" class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#786250]">
+                    Check-out
+                  </label>
+                  <input
+                    id="booking-checkout"
+                    type="date"
+                    class="mt-1.5 w-full rounded-xl border border-[#3d1f05]/15 bg-[#fffdf8] px-3 py-2.5 text-sm font-semibold text-[#3d1f05]"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 lg:col-span-3">
+                <div>
+                  <span class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#786250]">
+                    Dewasa
+                  </span>
+                  <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d1f05]/15 bg-[#fffdf8] px-2.5 py-2">
+                    <button type="button" data-guest-step="adults:-1" aria-label="Kurangi tamu dewasa" class="h-6 w-6 rounded-md text-sm font-bold text-[#3d1f05] hover:bg-[#fbf6eb]">−</button>
+                    <span id="guest-adults-val" class="tabular-nums text-sm font-bold text-[#3d1f05]">2</span>
+                    <button type="button" data-guest-step="adults:1" aria-label="Tambah tamu dewasa" class="h-6 w-6 rounded-md text-sm font-bold text-[#3d1f05] hover:bg-[#fbf6eb]">+</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#786250]">
+                    Anak
+                  </span>
+                  <div class="mt-1.5 flex items-center justify-between rounded-xl border border-[#3d1f05]/15 bg-[#fffdf8] px-2.5 py-2">
+                    <button type="button" data-guest-step="children:-1" aria-label="Kurangi tamu anak" class="h-6 w-6 rounded-md text-sm font-bold text-[#3d1f05] hover:bg-[#fbf6eb]">−</button>
+                    <span id="guest-children-val" class="tabular-nums text-sm font-bold text-[#3d1f05]">1</span>
+                    <button type="button" data-guest-step="children:1" aria-label="Tambah tamu anak" class="h-6 w-6 rounded-md text-sm font-bold text-[#3d1f05] hover:bg-[#fbf6eb]">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2">
+                <a
+                  id="booking-bar-wa"
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="honey-btn flex w-full items-center justify-center gap-2 rounded-xl bg-[#f5b800] px-4 py-3 text-sm font-extrabold text-[#3d1f05] hover:bg-[#e0a600]"
+                >
+                  <span>Cek Kamar</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Live Preview Line -->
+            <div id="booking-preview-strip" class="border-t border-[#3d1f05]/10 bg-[#fbf6eb] px-5 py-2.5 text-xs text-[#4a3728]">
+              <span class="font-bold text-[#3d1f05]">Pesan siap kirim:</span>{" "}
+              <span id="booking-preview-text">{defaultWaMsg}</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Proposition: Direct Booking vs OTA (#promo) -->
+      <section id="promo" class="border-b border-[#3d1f05]/10 bg-[#fbf6eb] py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div data-reveal="up" class="max-w-[54ch]">
+            <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d1f05] sm:text-3xl">
+              Kenapa Lebih Menguntungkan Pesan Langsung ke Hotel?
+            </h2>
+            <p class="mt-3 text-base leading-[1.6] text-[#786250]">
+              Tamu yang sudah mengenal BeeZie tidak perlu membayar lebih mahal lewat perantara aplikasi.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-8 border-t border-[#3d1f05]/12 pt-8 md:grid-cols-3 md:gap-10">
+            {DIRECT_BENEFITS.map((item, idx) => (
+              <div data-reveal="up" style={`transition-delay: ${idx * 130}ms;`}>
+                <span class="font-display tabular-nums text-2xl font-bold text-[#b47d00]">
+                  {item.number}
+                </span>
+                <h3 class="mt-2 text-lg font-bold leading-[1.3] text-[#3d1f05]">
+                  {item.title}
+                </h3>
+                <p class="mt-2 text-sm leading-[1.65] text-[#4a3728]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase Kamar Keluarga & Loft (#kamar) -->
+      <section id="kamar" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div data-reveal="up" class="max-w-[58ch]">
+          <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d1f05] sm:text-4xl">
+            Pilih Kamar Sesuai Kebutuhan Menginap
+          </h2>
+          <p class="mt-3 text-base leading-[1.6] text-[#786250]">
+            Lihat foto asli kamar sebelum menghubungi resepsionis — mulai dari kamar keluarga dengan perosotan anak hingga tipe Loft dua tingkat.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-8 lg:grid-cols-12 lg:items-start">
+          <!-- Room Tabs -->
+          <div
+            data-reveal="up"
+            style="transition-delay: 120ms;"
+            role="tablist"
+            aria-label="Pilihan tipe kamar BeeZie Hotel"
+            class="flex flex-col gap-2.5 lg:col-span-4"
+          >
+            {ROOMS.map((room, idx) => {
+              const selected = idx === 0;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  data-room-tab={room.id}
+                  aria-selected={selected ? "true" : "false"}
+                  class={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
+                    selected
+                      ? "border-[#3d1f05] bg-[#3d1f05] text-white shadow-[0_10px_24px_-8px_rgba(61,31,5,0.28)]"
+                      : "border-[#3d1f05]/12 bg-white text-[#3d1f05] hover:border-[#3d1f05]/40 hover:bg-[#fbf6eb]"
+                  }`}
+                >
+                  <div>
+                    <span class="block text-sm font-bold">{room.label}</span>
+                    <span
+                      data-room-meta={room.id}
+                      class={`mt-0.5 block text-xs ${selected ? "text-white/80" : "text-[#786250]"}`}
+                    >
+                      {room.shortMeta}
+                    </span>
+                  </div>
+                  <svg class="h-4 w-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              );
+            })}
+          </div>
+
+          <!-- Active Room Panel -->
+          <div
+            id="room-detail-panel"
+            data-reveal="up"
+            style="transition-delay: 220ms;"
+            class="overflow-hidden rounded-2xl border border-[#3d1f05]/12 bg-white shadow-[0_16px_40px_-16px_rgba(61,31,5,0.12)] lg:col-span-8"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-[#fbf6eb]">
+              <img
+                id="room-image"
+                src={defaultRoom.image}
+                alt={defaultRoom.imageAlt}
+                width="1024"
+                height="680"
+                decoding="async"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <span
+                id="room-badge"
+                class="inline-block rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#78350f]"
+              >
+                {defaultRoom.badge}
+              </span>
+              <h3
+                id="room-headline"
+                class="font-display mt-3 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d1f05] sm:text-3xl"
+              >
+                {defaultRoom.headline}
+              </h3>
+              <p
+                id="room-summary"
+                class="mt-3 max-w-[60ch] text-base leading-[1.6] text-[#4a3728]"
+              >
+                {defaultRoom.summary}
+              </p>
+
+              <ul id="room-highlights" class="mt-6 space-y-2.5 border-t border-[#3d1f05]/10 pt-5 text-sm text-[#4a3728]">
+                {defaultRoom.highlights.map((hl) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  id="room-wa-cta"
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="honey-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#f5b800] px-6 py-3 text-sm font-extrabold text-[#3d1f05] hover:bg-[#e0a600]"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span id="room-wa-label">Tanya Tarif Direct {defaultRoom.label}</span>
+                </a>
+                <span class="text-xs text-[#786250]">
+                  Tanpa DP saat menanyakan ketersediaan kamar
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasilitas Kafe & Keluarga (#fasilitas) -->
+      <section id="fasilitas" class="border-y border-[#3d1f05]/10 bg-[#fbf6eb] py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div data-reveal="up" class="max-w-[56ch]">
+            <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d1f05] sm:text-3xl">
+              Area Kafe, Sarapan &amp; Fasilitas Keluarga
+            </h2>
+            <p class="mt-3 text-base leading-[1.6] text-[#786250]">
+              Dirancang nyaman untuk keluarga yang ingin bersantai tanpa harus repot keluar area hotel.
+            </p>
+          </div>
+
+          <div class="mt-9 grid gap-8 md:grid-cols-2">
+            {FACILITIES.map((fac, idx) => (
+              <div
+                data-reveal="up"
+                style={`transition-delay: ${120 + idx * 140}ms;`}
+                class="overflow-hidden rounded-2xl border border-[#3d1f05]/10 bg-white shadow-[0_12px_32px_-12px_rgba(61,31,5,0.08)]"
+              >
+                <div class="aspect-[4/3] w-full overflow-hidden">
+                  <img
+                    src={fac.image}
+                    alt={fac.imageAlt}
+                    width="1024"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-[#3d1f05]">{fac.title}</h3>
+                  <p class="mt-1.5 text-sm leading-[1.6] text-[#4a3728]">{fac.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div
+            data-reveal="up"
+            style="transition-delay: 240ms;"
+            class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#3d1f05]/10 bg-white px-6 py-4 text-sm text-[#3d1f05]"
+          >
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
+              <span>✓ Kolam Renang Outdoor Ramah Anak</span>
+              <span>✓ Wi-Fi Cepat di Semua Kamar</span>
+              <span>✓ Resepsionis 24 Jam &amp; Parkir Tamu</span>
+            </div>
+            <span class="text-xs text-[#786250]">Check-in mulai {HOTEL_INFO.checkInTime}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lokasi Strategis & FAQ (#lokasi) -->
+      <section id="lokasi" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <!-- Left: Real Night Exterior + Address + Maps CTA -->
+          <div data-reveal="left" class="overflow-hidden rounded-2xl border border-[#3d1f05]/12 bg-white shadow-[0_14px_34px_-14px_rgba(61,31,5,0.1)] lg:col-span-5">
+            <div class="aspect-[4/3] w-full overflow-hidden">
+              <img
+                src="/images/01-exterior-night.webp"
+                alt="Tampilan malam BeeZie Hotel Palembang"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold uppercase tracking-[0.08em] text-[#b47d00]">
+                Lokasi Pusat Kota
+              </span>
+              <h2 class="mt-1.5 text-2xl font-bold leading-[1.2] text-[#3d1f05]">
+                {HOTEL_INFO.name}
+              </h2>
+              <p class="mt-2.5 text-sm leading-[1.6] text-[#4a3728]">
+                {HOTEL_INFO.address}
+              </p>
+              <p class="mt-1 text-xs font-semibold text-[#786250]">
+                {HOTEL_INFO.landmark}
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={HOTEL_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="maps_location"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[#3d1f05]/20 bg-[#fffdf8] px-5 py-2.5 text-xs font-bold text-[#3d1f05] hover:bg-[#fbf6eb] transition-colors"
+                >
+                  <span>Buka Google Maps</span>
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" x2="21" y1="14" y2="3" />
+                  </svg>
+                </a>
+                <a
+                  id="location-wa-cta"
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="honey-btn inline-flex items-center gap-1.5 rounded-full bg-[#f5b800] px-5 py-2.5 text-xs font-extrabold text-[#3d1f05] hover:bg-[#e0a600]"
+                >
+                  <span>Chat Resepsionis</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: FAQ Accordion -->
+          <div data-reveal="up" style="transition-delay: 140ms;" class="lg:col-span-7">
+            <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#3d1f05] sm:text-3xl">
+              Pertanyaan Sebelum Menginap
+            </h2>
+            <p class="mt-2 text-sm text-[#786250]">
+              Hal yang paling sering ditanyakan tamu keluarga sebelum melakukan pemesanan langsung.
+            </p>
+
+            <div class="mt-6 divide-y divide-[#3d1f05]/12 border-y border-[#3d1f05]/12">
+              {FAQS.map((faq, index) => {
+                const isOpen = index === 0;
+                return (
+                  <div class="py-4" data-faq-item={index}>
+                    <button
+                      type="button"
+                      data-faq-btn={index}
+                      aria-expanded={isOpen ? "true" : "false"}
+                      class="flex w-full items-center justify-between gap-4 text-left font-bold leading-[1.4] text-[#3d1f05]"
+                    >
+                      <span>{faq.question}</span>
+                      <svg
+                        data-faq-chevron={index}
+                        class={`h-5 w-5 shrink-0 text-[#786250] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                    <p
+                      data-faq-answer={index}
+                      class={`mt-2.5 max-w-[62ch] text-sm leading-[1.6] text-[#4a3728] ${isOpen ? "" : "hidden"}`}
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#3d1f05]/10 bg-[#3d1f05] py-8 pb-24 text-[#fffdf8] md:pb-8">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p class="font-bold">{HOTEL_INFO.name}</p>
+          <p class="text-xs text-white/75">{HOTEL_INFO.tagline} · {HOTEL_INFO.waDisplay}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#fde68a]">
+          <a href={HOTEL_INFO.igUrl} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+            {HOTEL_INFO.igHandle}
+          </a>
+          <a href={`mailto:${HOTEL_INFO.email}`} class="hover:underline underline-offset-4">
+            {HOTEL_INFO.email}
+          </a>
+          <a href={HOTEL_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+            Google Maps
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky Mobile Bottom Bar (Revealed After Hero Scroll) -->
+    <div id="sticky-mobile-wrapper" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full opacity-0 transition-all duration-200 md:hidden">
+      <div id="sticky-mobile-inner" class="pointer-events-none flex items-center justify-between gap-3 border-t border-[#3d1f05]/15 bg-[#fffdf8]/95 px-4 py-3 backdrop-blur-md shadow-[0_-8px_24px_-8px_rgba(61,31,5,0.14)]">
+        <div class="min-w-0">
+          <p class="truncate text-xs font-bold text-[#3d1f05]">{HOTEL_INFO.shortName}</p>
+          <p id="sticky-room-name" class="truncate text-xs text-[#786250]">{defaultRoom.label}</p>
+        </div>
+        <a
+          id="sticky-wa-cta"
+          href={defaultWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="honey-btn inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f5b800] px-4 py-2 text-xs font-extrabold text-[#3d1f05]"
+        >
+          Chat WA
+        </a>
+      </div>
+    </div>
+
+    <script define:vars={{ HOTEL_INFO, ROOMS }}>
+      let activeRoomId = ROOMS[0].id;
+      let adults = 2;
+      let children = 1;
+
+      const checkinInput = document.getElementById("booking-checkin");
+      const checkoutInput = document.getElementById("booking-checkout");
+      const roomSelect = document.getElementById("booking-room-select");
+
+      // Set dynamic minimum date (today)
+      const todayIso = new Date().toISOString().split("T")[0];
+      if (checkinInput) checkinInput.setAttribute("min", todayIso);
+      if (checkoutInput) checkoutInput.setAttribute("min", todayIso);
+
+      function trackEvent(name, detail) {
+        if (typeof window !== "undefined") {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: name, ...detail });
+        }
+      }
+
+      function formatIndoDate(isoStr) {
+        if (!isoStr) return "";
+        const d = new Date(isoStr + "T00:00:00");
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+      }
+
+      function buildBookingMessage() {
+        const room = ROOMS.find((r) => r.id === activeRoomId) || ROOMS[0];
+        const ci = checkinInput && checkinInput.value ? formatIndoDate(checkinInput.value) : "";
+        const co = checkoutInput && checkoutInput.value ? formatIndoDate(checkoutInput.value) : "";
+        const datePart = ci && co ? `untuk tanggal ${ci} - ${co}` : ci ? `untuk check-in ${ci}` : "untuk rencana menginap";
+        const guestPart = children > 0 ? `${adults} dewasa & ${children} anak` : `${adults} dewasa`;
+        return `Halo Resepsionis ${HOTEL_INFO.name}, saya mau cek ketersediaan kamar ${room.label} ${datePart} (${guestPart}). Apakah ada promo direct booking / late check-out?`;
+      }
+
+      function triggerFlash(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      function syncBookingState(animatePreview = false) {
+        const msg = buildBookingMessage();
+        const url = `https://wa.me/${HOTEL_INFO.waNumber}?text=${encodeURIComponent(msg)}`;
+        const room = ROOMS.find((r) => r.id === activeRoomId) || ROOMS[0];
+
+        if (roomSelect && roomSelect.value !== activeRoomId) {
+          roomSelect.value = activeRoomId;
+        }
+
+        const adultsEl = document.getElementById("guest-adults-val");
+        const childrenEl = document.getElementById("guest-children-val");
+        if (adultsEl) adultsEl.textContent = String(adults);
+        if (childrenEl) childrenEl.textContent = String(children);
+
+        const previewEl = document.getElementById("booking-preview-text");
+        const previewStrip = document.getElementById("booking-preview-strip");
+        if (previewEl) previewEl.textContent = msg;
+        if (animatePreview) triggerFlash(previewStrip, "preview-flash");
+
+        ["#booking-bar-wa", "#hero-wa-cta", "#room-wa-cta", "#location-wa-cta", "#sticky-wa-cta", "[data-wa-nav]", "#mobile-drawer-wa"].forEach((sel) => {
+          const el = document.querySelector(sel);
+          if (el) el.setAttribute("href", url);
+        });
+
+        const roomWaLabel = document.getElementById("room-wa-label");
+        const stickyRoom = document.getElementById("sticky-room-name");
+        if (roomWaLabel) roomWaLabel.textContent = `Tanya Tarif Direct ${room.label}`;
+        if (stickyRoom) stickyRoom.textContent = room.label;
+      }
+
+      function syncRoomUI(animate = false) {
+        const room = ROOMS.find((r) => r.id === activeRoomId) || ROOMS[0];
+
+        document.querySelectorAll("[data-room-tab]").forEach((tab) => {
+          const selected = tab.getAttribute("data-room-tab") === activeRoomId;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.className = `flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
+            selected
+              ? "border-[#3d1f05] bg-[#3d1f05] text-white shadow-[0_10px_24px_-8px_rgba(61,31,5,0.28)]"
+              : "border-[#3d1f05]/12 bg-white text-[#3d1f05] hover:border-[#3d1f05]/40 hover:bg-[#fbf6eb]"
+          }`;
+          const meta = tab.querySelector("[data-room-meta]");
+          if (meta) {
+            meta.className = `mt-0.5 block text-xs ${selected ? "text-white/80" : "text-[#786250]"}`;
+          }
+        });
+
+        const panel = document.getElementById("room-detail-panel");
+        const img = document.getElementById("room-image");
+        const badge = document.getElementById("room-badge");
+        const headline = document.getElementById("room-headline");
+        const summary = document.getElementById("room-summary");
+        const list = document.getElementById("room-highlights");
+
+        if (img) {
+          img.setAttribute("src", room.image);
+          img.setAttribute("alt", room.imageAlt);
+        }
+        if (badge) badge.textContent = room.badge;
+        if (headline) headline.textContent = room.headline;
+        if (summary) summary.textContent = room.summary;
+        if (list) {
+          list.innerHTML = room.highlights
+            .map(
+              (hl) =>
+                `<li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-[#b47d00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>${hl}</span></li>`
+            )
+            .join("");
+        }
+        if (animate) triggerFlash(panel, "room-swap");
+
+        syncBookingState(animate);
+      }
+
+      document.querySelectorAll("[data-room-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeRoomId = tab.getAttribute("data-room-tab") || ROOMS[0].id;
+          syncRoomUI(true);
+          trackEvent("select_room", { room: activeRoomId });
+        });
+      });
+
+      if (roomSelect) {
+        roomSelect.addEventListener("change", () => {
+          activeRoomId = roomSelect.value || ROOMS[0].id;
+          syncRoomUI(true);
+          trackEvent("select_room", { room: activeRoomId, source: "booking_bar" });
+        });
+      }
+
+      if (checkinInput) {
+        checkinInput.addEventListener("change", () => {
+          if (checkinInput.value && checkoutInput) {
+            checkoutInput.setAttribute("min", checkinInput.value);
+            if (!checkoutInput.value || checkoutInput.value <= checkinInput.value) {
+              const nextDay = new Date(checkinInput.value + "T00:00:00");
+              nextDay.setDate(nextDay.getDate() + 1);
+              checkoutInput.value = nextDay.toISOString().split("T")[0];
+            }
+          }
+          syncBookingState(true);
+        });
+      }
+
+      if (checkoutInput) {
+        checkoutInput.addEventListener("change", () => {
+          if (checkinInput && checkinInput.value && checkoutInput.value && checkoutInput.value <= checkinInput.value) {
+            const nextDay = new Date(checkinInput.value + "T00:00:00");
+            nextDay.setDate(nextDay.getDate() + 1);
+            checkoutInput.value = nextDay.toISOString().split("T")[0];
+          }
+          syncBookingState(true);
+        });
+      }
+
+      document.querySelectorAll("[data-guest-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [type, deltaStr] = (btn.getAttribute("data-guest-step") || "").split(":");
+          const delta = Number(deltaStr || 0);
+          if (type === "adults") adults = Math.max(1, Math.min(8, adults + delta));
+          if (type === "children") children = Math.max(0, Math.min(6, children + delta));
+          syncBookingState(true);
+        });
+      });
+
+      document.querySelectorAll("[data-faq-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-faq-btn");
+          const answer = document.querySelector(`[data-faq-answer="${idx}"]`);
+          const chevron = document.querySelector(`[data-faq-chevron="${idx}"]`);
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isExpanded));
+          if (answer) answer.classList.toggle("hidden", isExpanded);
+          if (chevron) chevron.classList.toggle("rotate-180", !isExpanded);
+        });
+      });
+
+      const menuBtn = document.getElementById("mobile-menu-toggle");
+      const menuDrawer = document.getElementById("mobile-menu-drawer");
+      const iconOpen = document.getElementById("icon-menu-open");
+      const iconClose = document.getElementById("icon-menu-close");
+      function setMenuState(open) {
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+        if (menuDrawer) menuDrawer.classList.toggle("hidden", !open);
+        if (iconOpen) iconOpen.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+      }
+      if (menuBtn) {
+        menuBtn.addEventListener("click", () => {
+          setMenuState(menuBtn.getAttribute("aria-expanded") !== "true");
+        });
+      }
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => setMenuState(false));
+      });
+
+      const stickyWrapper = document.getElementById("sticky-mobile-wrapper");
+      const stickyInner = document.getElementById("sticky-mobile-inner");
+      function syncStickyMobileBar() {
+        const show = window.scrollY > 360;
+        if (stickyWrapper) {
+          stickyWrapper.classList.toggle("opacity-0", !show);
+          stickyWrapper.classList.toggle("translate-y-full", !show);
+          stickyWrapper.classList.toggle("opacity-100", show);
+          stickyWrapper.classList.toggle("translate-y-0", show);
+        }
+        if (stickyInner) {
+          stickyInner.classList.toggle("pointer-events-none", !show);
+          stickyInner.classList.toggle("pointer-events-auto", show);
+        }
+      }
+      window.addEventListener("scroll", syncStickyMobileBar, { passive: true });
+      syncStickyMobileBar();
+
+      [
+        ["#hero-wa-cta", "hero"],
+        ["#booking-bar-wa", "booking_bar"],
+        ["[data-wa-nav]", "navbar"],
+        ["#mobile-drawer-wa", "mobile_drawer"],
+        ["#room-wa-cta", "room_showcase"],
+        ["#location-wa-cta", "location"],
+        ["#sticky-wa-cta", "sticky_mobile"],
+      ].forEach(([selector, placement]) => {
+        const el = document.querySelector(selector);
+        if (el) {
+          el.addEventListener("click", () => {
+            trackEvent("click_whatsapp", { placement, room: activeRoomId });
+          });
+        }
+      });
+
+      const mapsLink = document.querySelector('[data-track-event="maps_location"]');
+      if (mapsLink) {
+        mapsLink.addEventListener("click", () => trackEvent("click_maps", { hotel: "beezie" }));
+      }
+
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && revealEls.length > 0) {
+        document.documentElement.classList.add("js-motion");
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

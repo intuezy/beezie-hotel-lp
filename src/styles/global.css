@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg-canvas: #fffdf8;
+  --bg-warm-tint: #fbf6eb;
+  --bg-card: #ffffff;
+  --ink-espresso: #3d1f05;
+  --ink-body: #4a3728;
+  --ink-muted: #786250;
+  --line-oak: rgba(61, 31, 5, 0.12);
+  --brand-honey: #f5b800;
+  --brand-honey-hover: #e0a600;
+  --brand-amber-soft: #fef3c7;
+}
+
+@theme inline {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Lora", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-position: from-font;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.honey-btn {
+  border: 1px solid rgba(61, 31, 5, 0.12);
+  box-shadow: 0 8px 20px -6px rgba(217, 155, 0, 0.42);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.honey-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(217, 155, 0, 0.5);
+}
+
+.honey-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes heroTextGlide {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes roomSwap {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes previewFlash {
+  0% {
+    background-color: #fef3c7;
+  }
+  100% {
+    background-color: #fbf6eb;
+  }
+}
+
+.hero-glide {
+  animation: heroTextGlide 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.room-swap {
+  animation: roomSwap 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.preview-flash {
+  animation: previewFlash 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-motion [data-reveal] {
+  opacity: 1;
+  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.js-motion [data-reveal="left"] {
+  transform: translate3d(-14px, 0, 0);
+}
+
+.js-motion [data-reveal="up"] {
+  transform: translate3d(0, 18px, 0);
+}
+
+.js-motion [data-reveal].is-visible {
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glide,
+  .room-swap,
+  .preview-flash {
+    animation: none !important;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .honey-btn {
+    transition: none !important;
+  }
+}
+
+::selection {
+  background-color: #fde68a;
+  color: #3d1f05;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand-honey);
+  outline-offset: 2px;
+}
